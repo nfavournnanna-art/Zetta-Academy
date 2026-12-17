@@ -9,11 +9,7 @@ function MyHero() {
             Your Gateway to Tech and Creative
             <span className="highlight"> Mastery</span>
           </h1>
-          <p className="hero-subtitle">
-            Join an elite community of developers, engineers, and creators. Get
-            hands-on mentorship, build real-world software, and launch your
-            career in the tech industry from scratch. 
-          </p>
+          
 
           <div className="hero-buttons">
             <button className="btn btn-primary">Get Started</button>

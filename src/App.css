@@ -42,6 +42,7 @@ body {
   /* 4. Full Height Flexbox Engine Layout */
   display: flex;
   flex-direction: column;
+  
 }
 
 /* Ensure the root React node occupies full window height */

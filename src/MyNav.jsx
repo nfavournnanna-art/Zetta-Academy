@@ -1,23 +1,31 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom"; // 1. Import Link
 import logo from "./assets/logo.jpg";
-import "./MyNav.css"; // Make sure your CSS file is imported
+import "./MyNav.css";
 
 function MyNav() {
-  // State to track if mobile menu is open
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Toggle function for the menu
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  // Helper function to close mobile menu on any link click
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <div>
       <div className="nav-container">
-        <div className="logo-box">
+        {/* Make the logo clickable back to Home too */}
+        <Link
+          to="/"
+          className="logo-box"
+          onClick={closeMenu}
+          style={{ textDecoration: "none" }}
+        >
           <span className="logo-main">ZETTA</span>
           <span className="logo-sub">ACADEMY</span>
-        </div>
+        </Link>
 
         {/* Hamburger Menu Icon */}
         <div
@@ -29,87 +37,127 @@ function MyNav() {
           <span className="bar"></span>
         </div>
 
-        {/* Conditional "active" class added to nav-links when menu is open */}
         <ul className={`nav-links ${isMenuOpen ? "active" : ""}`}>
           <li>
-            <a href="#" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/" onClick={closeMenu}>
               Home
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/contact" onClick={closeMenu}>
               Contact
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/careers" onClick={closeMenu}>
               Careers
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/blog" onClick={closeMenu}>
               Tech blog
-            </a>
+            </Link>
           </li>
 
           <li className="dropdown-container">
-            <a href="/services" className="dropdown-triggers">
+            <Link
+              to="/services"
+              className="dropdown-triggers"
+              onClick={closeMenu}
+            >
               Services/courses
-            </a>
+            </Link>
             <ul className="dropdown-menu">
               <li>
-                <a href="#">Web Design</a>
+                <Link to="/services/web-design" onClick={closeMenu}>
+                  Web Design
+                </Link>
               </li>
               <li>
-                <a href="#">SEO Optimization</a>
+                <Link to="/services/seo" onClick={closeMenu}>
+                  SEO Optimization
+                </Link>
               </li>
               <li>
-                <a href="#">Cloud Hoisting</a>
+                <Link to="/services/cloud-hosting" onClick={closeMenu}>
+                  Cloud Hosting
+                </Link>
               </li>
               <li>
-                <a href="#" style={{ fontSize: "25px", fontFamily: "cursive" }}>
+                <span
+                  style={{
+                    fontSize: "25px",
+                    fontFamily: "cursive",
+                    padding: "0 15px",
+                  }}
+                >
                   Courses
-                </a>
+                </span>
               </li>
               <ul>
                 <li>
-                  <a href="#">Digital Marketing</a>
+                  <Link to="/courses/digital-marketing" onClick={closeMenu}>
+                    Digital Marketing
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Product design</a>
+                  <Link to="/courses/product-design" onClick={closeMenu}>
+                    Product design
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Cyber security + Ethical Hacking</a>
+                  <Link to="/courses/cyber-security" onClick={closeMenu}>
+                    Cyber security + Ethical Hacking
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Front end web development</a>
+                  <Link to="/courses/frontend" onClick={closeMenu}>
+                    Front end web development
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Full stack software development</a>
+                  <Link to="/courses/fullstack" onClick={closeMenu}>
+                    Full stack software development
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Back end web development</a>
+                  <Link to="/courses/backend" onClick={closeMenu}>
+                    Back end web development
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Project management</a>
+                  <Link to="/courses/project-management" onClick={closeMenu}>
+                    Project management
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">Product management</a>
+                  <Link to="/courses/product-management" onClick={closeMenu}>
+                    Product management
+                  </Link>
                 </li>
               </ul>
             </ul>
           </li>
 
           <li>
-            <a href="#" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/about" onClick={closeMenu}>
               About
-            </a>
+            </Link>
           </li>
-
+          <li>
+            <Link to="/signup" onClick={closeMenu}>
+              Sign Up
+            </Link>
+          </li>
+          <li>
+            <Link to="/login" onClick={closeMenu}>
+              Log In
+            </Link>
+          </li>
           <li className="apply-btn">
-            <a href="#" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/apply" onClick={closeMenu}>
               Apply
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

@@ -17,12 +17,16 @@
   /* Smooth system default scrolling */
   scroll-behavior: smooth; 
    user-select: none;
+   
 }
 
 /* ==========================================================================
    FULL BODY RESET
    ========================================================================== */
-body {
+body, html {
+ max-width: 100%;
+  overflow-x: hidden; /*
+
   /* 1. Core Typography Strategy */
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 
                Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -63,7 +67,7 @@ body {
   justify-content: space-between;
   align-items: center;
   background-color: #ffffff; /* Clean white background */
-  padding: 15px 35px;
+  padding: 10px 30px;
   font-family: 'Inter', sans-serif;
   border-bottom: 1px solid #e2e8f0; /* Subtle light gray bottom divider */
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); /* Very soft shadow for depth */
@@ -216,6 +220,15 @@ body {
   cursor: pointer;
 }
 
+.hero-title h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Dynamically shrinks on mobile and grows on desktop! */
+}
+
+.hero-subtitle p{
+  font-size: clamp(1.5rem, 5vw, 3.0rem);
+}
+
+
 /* 6. Special Call-to-Action: Apply Button */
 .apply-btn {
   background-color: #3423cf; /* High-contrast royal blue */
@@ -225,6 +238,29 @@ body {
   font-weight: 600 !important;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: background-color 0.15s ease !important;
+}
+
+.special-btn{
+   background-color: #afa8f0; /* High-contrast royal blue */
+  color: #ffff !important; /* Forces white text over the blue button */
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s ease !important;
+}
+
+.special-btn a{
+   color: #ffffff;
+}
+
+.special-btn a:hover{
+  color: #f1f5f9;
+}
+
+.special-btn:hover{
+   color: #ffffff;
+  background-color: #1613a7;
 }
 
 .apply-btn a{
@@ -252,6 +288,7 @@ a:hover{
 
 li{
   list-style: none;
+  transition: all 0.25s ease;
 }
 
 img{
@@ -278,12 +315,13 @@ img{
 }
 
 .hero-title {
-  font-size: 3.4rem;
+  font-size: 3.2em;
   font-weight: 800;
   line-height: 1.2;
   color: #ffff;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   margin-left: 1.0rem;
+  margin-right: 1rem;
   text-align: center;
 }
 
@@ -291,30 +329,24 @@ img{
   color: #0076ff; /* Match your brand color */
 }
 
-.hero-subtitle {
-  font-size: 1.23rem;
-  color: #ddd0d0;
-  line-height: 1.6;
-  margin-bottom: 30px;
-  margin-left: 1.0rem;
-  margin-right: 1.0;
-  text-align: center;
-}
+
 
 /* --- Call To Action Buttons --- */
 .hero-buttons {
   display: flex;
   gap: 15px;
+  font-size: 0.90rem;
+  margin-left: 1.5rem;
+  margin-top: 1.2rem;
 }
 
 .btn {
   padding: 12px 28px;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-left: 1.5rem;
 }
 
 .btn-primary {
@@ -351,6 +383,7 @@ img{
   max-width: 500px; /* Keeps the image scaling neatly */
   height: auto;
   object-fit: contain;
+  margin-top: 2rem;
 }
 
 .why-choose-section {
@@ -367,11 +400,13 @@ img{
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 800;
   color: var(--text-main);
   margin-bottom: 15px;
   letter-spacing: -0.5px;
+  margin-left: 1rem;
+  margin-right: 1rem;
 }
 
 /* Brings the custom brand logo gradient into your header text inline */
@@ -380,14 +415,17 @@ img{
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .section-subtitle {
-  font-size: 1.15rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   max-width: 600px;
   margin: 0 auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  text-align: center;
 }
 
 /* --- Responsive Auto-Fitting Grid --- */
@@ -450,14 +488,10 @@ img{
   }
 
   .hero-title {
-    font-size: 2.3rem;
+    font-size: 2.1rem;
   }
 
-.hero-subtitle{
-   margin-left: 1.0rem;
-  margin-right: 1.0;
-  text-align: center;
-}
+
 
   .hero-buttons {
     justify-content: center;
@@ -478,7 +512,7 @@ img{
 }
 
 .services-title {
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   font-weight: 800;
   color: var(--text-main);
   margin-bottom: 15px;
@@ -486,10 +520,11 @@ img{
 }
 
 .services-subtitle {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: var(--text-muted);
   max-width: 600px;
   margin: 0 auto;
+  text-align: center ;
 }
 
 /* --- Columns Flexbox / Grid Engine --- */
@@ -522,7 +557,7 @@ img{
 .service-badge {
   background: rgba(0, 118, 255, 0.1);
   color: #00d4ff;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   padding: 6px 14px;
   border-radius: 20px;
@@ -532,7 +567,7 @@ img{
 }
 
 .service-column-title {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 25px;
@@ -554,7 +589,7 @@ img{
 
 .service-item {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 12px;
   display: flex;
@@ -617,7 +652,7 @@ img{
 }
 
 .faq-title {
-  font-size: 2.5rem;
+  font-size: 2.32rem;
   font-weight: 800;
   color: var(--text-main);
   margin-bottom: 15px;
@@ -625,7 +660,7 @@ img{
 
 .faq-subtitle {
   color: var(--text-muted);
-  font-size: 1.1rem;
+  font-size: 0.98rem;
 }
 
 .faq-list {
@@ -656,14 +691,14 @@ img{
   align-items: center;
   text-align: left;
   color: var(--text-main);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   gap: 20px;
 }
 
 .faq-icon {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   color: #00d4ff;
   transition: transform 0.2s ease;
 }
@@ -861,7 +896,7 @@ width: 100%;
   display: grid;
   flex-direction: row;
   width: 100vw;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url(assets/image4.jpg);
+  
 }
 
 button{
@@ -913,7 +948,7 @@ button{
     width: 100%;
   }
 h1{
-  font-size: 3.2rem;
+  font-size: 2.5rem;
   text-align: center;
 
 }
@@ -922,7 +957,121 @@ h2{
   font-size: 3rem;
 }
 
+.hero-title h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Dynamically shrinks on mobile and grows on desktop! */
 }
+
+.hero-subtitle p{
+  font-size: clamp(1.45rem, 5vw, 3.0rem);
+}
+
+.hero-title {
+  font-size: 2.65rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  margin-left: 1.0rem;
+  text-align: center;
+  margin-right: 1.0rem;
+}
+
+
+
+.hero-buttons{
+  font-size: 16px;
+  margin-bottom: 1.3rem;
+}
+
+.hero-image{
+  margin-top: 2rem;
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  text-align: center;
+}
+
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer-links-grid {
+    gap: 40px;
+    justify-content: space-between;
+    width: 100%;
+  }
+h1{
+  font-size: 2.5rem;
+  text-align: center;
+
+}
+
+h2{
+  font-size: 2.3rem;
+}
+
+button{
+  font-size: 16px;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  margin-left: 1.0rem;
+  text-align: center;
+  margin-right: 1.0rem;
+  /* margin-top: 1.4rem; */
+}
+
+
+
+.hero-image{
+  margin-top: 2rem;
+}
+
+.hero-title h1 {
+  font-size: clamp(2rem, 5vw, 2.5rem); /* Dynamically shrinks on mobile and grows on desktop! */
+}
+
+.section-subtitle{ font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+  margin-left: 1rem;
+  margin-right: 1rem;}
+
+
+
+.hero-buttons{
+  font-size: 15px;
+  margin-top: 1.4rem;
+  text-align: center;
+  margin-bottom: 1.3rem;
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  text-align: center;
+}
+
+  
+}
+
 
 
 

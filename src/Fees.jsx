@@ -1,6 +1,7 @@
 
 import React from "react";
 
+
 function Fees() {
     return (
       <div className="container">
