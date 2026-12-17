@@ -89,6 +89,7 @@ function MyNav() {
                     fontSize: "25px",
                     fontFamily: "cursive",
                     padding: "0 15px",
+                    color: "blue"
                   }}
                 >
                   Courses
