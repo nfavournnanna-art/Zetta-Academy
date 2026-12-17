@@ -10,6 +10,8 @@ import Testimonials from "./Testimonials.jsx";
 import FAQ from "./FAQ.jsx";
 import Fees from "./Fees.jsx";
 import Footer from "./Footer.jsx";
+import Apply from "./pages/Apply.jsx";
+import Contact from "./pages/Contact.jsx";
 import "./index.css";
 
 
@@ -40,6 +42,8 @@ export default function App() {
         <Route path="/services" element={<OurServices />} />
         <Route path="/about" element={<WhyChooseUs />} />
         <Route path="/courses/:courseId" element={<CourseDetails />} />
+        <Route path="/apply" element={<Apply />} />
+        <Route path="/contact" element={<Contact />} />
 
         <Route
           path="*"
