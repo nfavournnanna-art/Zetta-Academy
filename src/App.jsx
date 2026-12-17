@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ScrollToTop from "./component/ScrollToTop.jsx";
 import "./index.css";
 import { Routes, Route } from "react-router-dom";
 import CourseDetails from "./pages/CourseDetails.jsx"; // Add this import at the top
