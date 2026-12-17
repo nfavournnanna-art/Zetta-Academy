@@ -1,14 +1,17 @@
 import React from "react";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "2349055887315"; // Replace with your WhatsApp number (e.g. 2348012345678)
-  const text = encodeURIComponent(
+  // Make sure "api." is right after "https://" on the line below:
+  const url = new URL("https://whatsapp.com");
+  url.searchParams.set("phone", "2349055887315");
+  url.searchParams.set(
+    "text",
     "Hello Zetta Academy! I would like to ask about your tech courses.",
   );
 
   return (
     <a
-      href={`https://wa.me{phoneNumber}?text=${text}`}
+      href={url.toString()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
