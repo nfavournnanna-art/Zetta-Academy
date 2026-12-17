@@ -13,6 +13,8 @@ import Fees from "./Fees.jsx";
 import Footer from "./Footer.jsx";
 import Apply from "./pages/Apply.jsx";
 import Contact from "./pages/Contact.jsx";
+import Careers from "./pages/Careers.jsx";
+import TechBlog from "./pages/TechBlog.jsx";
 
 
 
@@ -45,6 +47,8 @@ export default function App() {
         <Route path="/courses/:courseId" element={<CourseDetails />} />
         <Route path="/apply" element={<Apply />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/blog" element={<TechBlog />} />
 
         <Route
           path="*"
