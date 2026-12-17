@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./index.css";
 import { Routes, Route } from "react-router-dom";
 import CourseDetails from "./pages/CourseDetails.jsx"; // Add this import at the top
 import MyNav from "./MyNav.jsx";
@@ -12,7 +13,7 @@ import Fees from "./Fees.jsx";
 import Footer from "./Footer.jsx";
 import Apply from "./pages/Apply.jsx";
 import Contact from "./pages/Contact.jsx";
-import "./index.css";
+
 
 
 function HomePage() {
