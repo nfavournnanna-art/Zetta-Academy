@@ -1,0 +1,118 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "./FormPages.css";
+
+export default function SignUp() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    password: "",
+  });
+  const [message, setMessage] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setMessage(
+      `Account created for ${formData.fullName}! Redirecting to Log In...`,
+    );
+    setTimeout(() => navigate("/login"), 1800);
+  };
+
+  return (
+    <div className="form-page-wrapper">
+      <div className="form-card" style={{ maxWidth: "520px" }}>
+        <h1 className="form-page-title">Create Student Account</h1>
+        <p className="form-page-subtitle">
+          Join Zetta Academy to track your course applications and access
+          learning resources.
+        </p>
+
+        {message && <div className="alert-success">{message}</div>}
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label className="form-label">Full Name</label>
+            <input
+              type="text"
+              name="fullName"
+              className="form-input"
+              placeholder="e.g. Chinedu Okafor"
+              value={formData.fullName}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Email Address</label>
+            <input
+              type="email"
+              name="email"
+              className="form-input"
+              placeholder="you@example.com"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              className="form-input"
+              placeholder="e.g. 0801 234 5678"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Create Password</label>
+            <input
+              type="password"
+              name="password"
+              className="form-input"
+              placeholder="Minimum 6 characters"
+              minLength={6}
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div
+            className="form-actions"
+            style={{ flexDirection: "column", alignItems: "stretch" }}
+          >
+            <button type="submit" className="submit-btn">
+              Create Account
+            </button>
+          </div>
+        </form>
+
+        <p
+          style={{
+            marginTop: "24px",
+            textAlign: "center",
+            color: "#94a3b8",
+            fontSize: "0.95rem",
+          }}
+        >
+          Already have an account?{" "}
+          <Link to="/login" style={{ color: "#38bdf8", fontWeight: "600" }}>
+            Log In
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

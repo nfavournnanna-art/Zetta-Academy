@@ -4,7 +4,7 @@ import "./index.css";
 import { Routes, Route } from "react-router-dom";
 import CourseDetails from "./pages/CourseDetails.jsx"; // Add this import at the top
 import MyNav from "./MyNav.jsx";
-import SignUpForm from "./component/SignUpForm.jsx";
+// import SignUpForm from "./component/SignUpForm.jsx";
 import MyHero from "./MyHero.jsx";
 import WhyChooseUs from "./WhyChooseUs.jsx";
 import OurServices from "./OurServices.jsx";
@@ -16,8 +16,9 @@ import Apply from "./pages/Apply.jsx";
 import Contact from "./pages/Contact.jsx";
 import Careers from "./pages/Careers.jsx";
 import TechBlog from "./pages/TechBlog.jsx";
-
-
+import Login from "./pages/Login.jsx";
+import SignUp from "./pages/SignUp.jsx";
+import WhatsAppButton from "./component/WhatsAppButton.jsx";
 
 function HomePage() {
   return (
@@ -41,8 +42,6 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/signup" element={<SignUpForm />} />
-        <Route path="/login" element={<SignUpForm />} />
         <Route path="/services" element={<OurServices />} />
         <Route path="/about" element={<WhyChooseUs />} />
         <Route path="/courses/:courseId" element={<CourseDetails />} />
@@ -50,6 +49,8 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/blog" element={<TechBlog />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/login" element={<Login />} />
 
         <Route
           path="*"
@@ -61,6 +62,7 @@ export default function App() {
           }
         />
       </Routes>
+      <WhatsAppButton />
 
       <Footer />
     </>
