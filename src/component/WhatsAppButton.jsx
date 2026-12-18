@@ -1,7 +1,6 @@
 import React from "react";
 
 export default function WhatsAppButton() {
-  // Make sure "api." is right after "https://" on the line below:
   const url = new URL("https://whatsapp.com");
   url.searchParams.set("phone", "2349055887315");
   url.searchParams.set(

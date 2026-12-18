@@ -936,6 +936,184 @@ button{
   gap: 20px;
   grid-template-columns: 2fr;
 }
+
+/* Desktop Base Layout */
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0; /* Stops the marquee from pushing the layout wider than the phone screen */
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Scales smoothly between mobile and desktop */
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.hero-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Mobile Layout Fix */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  .hero-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    max-width: 18ch; /* Keeps line breaks balanced on narrow screens */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+/* Desktop Image Styles */
+.hero-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile Image Adjustments */
+@media (max-width: 768px) {
+  .hero-image-wrapper {
+    width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 400px;
+    max-height: 280px; /* Prevents tall portrait images from stretching too far down */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+  }
+}
+
+/* Desktop Button Row */
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap; /* Prevents "Get Started" from breaking onto 2 lines */
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 2px solid #2563eb;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: inherit;
+  border: 2px solid currentColor;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Mobile Button Adjustments */
+@media (max-width: 768px) {
+  .hero-buttons {
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    flex: 1; /* Makes both buttons equal width side-by-side */
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Stack vertically only on very narrow phones */
+@media (max-width: 380px) {
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
 /* Tablet and Smartphone Layout Adjustments */
 @media (max-width: 768px) {
   .footer-container {
@@ -1071,6 +1249,68 @@ button{
 
   
 }
+
+
+.tech-icons-marquee {
+  overflow: hidden;
+  width: 100%;
+  padding: 0.5rem 0;
+  /* Soft fade on the left and right edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+    
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.tech-icons-track {
+  display: flex;
+  gap: 1.5rem;
+  padding-right: 1.5rem; /* Matches gap for a seamless reset */
+  width: max-content;
+  animation: scroll-tech 20s linear infinite;
+  margin-top: 1.5rem;
+}
+
+/* Pauses scrolling when the user hovers over an icon */
+.tech-icons-marquee:hover .tech-icons-track {
+  animation-play-state: paused;
+}
+
+.tech-icon-item {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  margin-top: 1.5rem;
+}
+
+.tech-icon-item:hover {
+  transform: scale(1.15);
+}
+
+@keyframes scroll-tech {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 
 
 
