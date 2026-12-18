@@ -980,6 +980,72 @@ button{
   border-radius: 12px;
 }
 
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 999px;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  max-width: 52ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-bottom: 1.75rem;
+}
+
+/* Updated icon item to hold icon + mobile-friendly label */
+.tech-icon-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 56px;
+}
+
+.tech-icon-item svg {
+  width: 36px;
+  height: 36px;
+}
+
+.tech-icon-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .hero-subtitle {
+    font-size: 0.98rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-trust {
+    justify-content: center;
+    gap: 0.65rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+
 /* Mobile Layout Fix */
 @media (max-width: 768px) {
   .hero-container {

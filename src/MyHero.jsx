@@ -10,7 +10,7 @@ function MyHero() {
     { name: "java", label: "Java" },
     { name: "csharp", label: "C#" },
     { name: "php", label: "PHP" },
-    { name: "nodejs", label: "NodeJs" },
+    { name: "nodejs", label: "Node.js" },
     { name: "mongodb", label: "MongoDB" },
     { name: "django", label: "Django" },
     { name: "rust", label: "Rust" },
@@ -19,25 +19,36 @@ function MyHero() {
   return (
     <section className="hero-container">
       <div className="hero-content">
+        <span className="hero-badge">Practical Tech & Creative Training</span>
+
         <h1 className="hero-title">
           Your Gateway to Tech and Creative
           <span className="highlight"> Mastery</span>
         </h1>
+
+        <p className="hero-subtitle">
+          Build job-ready skills through hands-on projects, expert mentorship,
+          and industry-standard tools—designed to take you from beginner to
+          builder.
+        </p>
 
         <div className="hero-buttons">
           <button className="btn btn-primary">Get Started</button>
           <button className="btn btn-secondary">Learn More</button>
         </div>
 
+        <div className="hero-trust">
+          <span>✦ Project-Based Learning</span>
+          <span>✦ Expert Mentors</span>
+          <span>✦ Career Support</span>
+        </div>
+
         <div className="tech-icons-marquee">
           <div className="tech-icons-track">
             {[...languages, ...languages].map((lang, index) => (
-              <div
-                key={`${lang.name}-${index}`}
-                className="tech-icon-item"
-                title={lang.label}
-              >
+              <div key={`${lang.name}-${index}`} className="tech-icon-item">
                 <StackIcon name={lang.name} />
+                <span className="tech-icon-label">{lang.label}</span>
               </div>
             ))}
           </div>
@@ -45,7 +56,11 @@ function MyHero() {
       </div>
 
       <div className="hero-image-wrapper">
-        <img src={HeroImage} alt="Hero image" className="hero-image" />
+        <img
+          src={HeroImage}
+          alt="Students learning tech"
+          className="hero-image"
+        />
       </div>
     </section>
   );
