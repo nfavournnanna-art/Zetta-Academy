@@ -963,6 +963,8 @@ button{
   display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
+  width: 15px;
+  margin-right: 1rem;
 }
 
 .hero-image-wrapper {
@@ -1231,10 +1233,10 @@ button{
 
 
 .hero-buttons{
-  font-size: 15px;
-  margin-top: 1.4rem;
+  font-size: 13px;
+  margin-top: 1.3rem;
   text-align: center;
-  margin-bottom: 1.3rem;
+  margin-bottom: 1.2rem;
 }
 
 .section-subtitle {
@@ -1249,6 +1251,102 @@ button{
 
   
 }
+
+.hero-content {
+  order: 1;
+}
+
+.hero-image-wrapper {
+  order: 2;
+}
+
+/* Desktop Hero Layout */
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  max-width: 1200px;
+  min-height: 85vh; /* Allows section to grow instead of overflowing */
+  height: auto;     /* Overrides any old fixed height */
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3rem; /* Extra top padding clears a fixed navbar */
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+  position: static; /* Resets any old absolute positioning */
+}
+
+.hero-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: static; /* Resets any old absolute positioning */
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile Hero Layout */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    min-height: auto; /* Lets the hero hug its content cleanly */
+    height: auto;
+    padding: 6rem 1rem 3.5rem; /* Top padding clears mobile header; bottom padding separates "Why Choose Us" */
+    gap: 2rem;
+  }
+
+  .hero-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    line-height: 1.2;
+    max-width: 18ch;
+    margin: 0 auto 1.25rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-image-wrapper {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 380px;
+    max-height: 260px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+}
+
 
 
 .tech-icons-marquee {
@@ -1278,7 +1376,7 @@ button{
   gap: 1.5rem;
   padding-right: 1.5rem; /* Matches gap for a seamless reset */
   width: max-content;
-  animation: scroll-tech 20s linear infinite;
+  animation: scroll-tech 10s linear infinite;
   margin-top: 1.5rem;
 }
 
