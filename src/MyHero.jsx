@@ -1,8 +1,11 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import StackIcon from "tech-stack-icons";
 import HeroImage from "./assets/HeroImage.jpg";
 
-function MyHero({ onGetStarted }) {
+function MyHero() {
+  const navigate = useNavigate();
+
   const languages = [
     { name: "js", label: "JavaScript" },
     { name: "python", label: "Python" },
@@ -19,7 +22,7 @@ function MyHero({ onGetStarted }) {
   const handleLearnMore = () => {
     const targetSection =
       document.getElementById("why-choose-us") ||
-      document.getElementById("courses");
+      document.getElementById("services");
 
     if (targetSection) {
       targetSection.scrollIntoView({ behavior: "smooth" });
@@ -43,10 +46,18 @@ function MyHero({ onGetStarted }) {
         </p>
 
         <div className="hero-buttons">
-          <button className="btn btn-primary" onClick={onGetStarted}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => navigate("/apply")}
+          >
             Get Started
           </button>
-          <button className="btn btn-secondary" onClick={handleLearnMore}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={handleLearnMore}
+          >
             Learn More
           </button>
         </div>

@@ -31,7 +31,7 @@ function HomePage() {
   
   return (
     <>
-      <MyHero onGetStarted={() => setShowRegister(true)} />
+      <MyHero />
       <WhyChooseUs />
       <OurServices />
       <Testimonials />

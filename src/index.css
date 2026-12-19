@@ -250,18 +250,7 @@ body, html {
   transition: background-color 0.15s ease !important;
 }
 
-.special-btn a{
-   color: #ffffff;
-}
 
-.special-btn a:hover{
-  color: #f1f5f9;
-}
-
-.special-btn:hover{
-   color: #ffffff;
-  background-color: #1613a7;
-}
 
 .apply-btn a{
   color: #ffffff;
@@ -284,6 +273,7 @@ a{
 a:hover{
   transform: scale(0.96);
   color: #0b0f19;
+  
 }
 
 li{
@@ -1479,6 +1469,18 @@ button{
     transform: translateX(-50%);
   }
 }
+
+.service-column {
+  position: relative;
+  z-index: 1;
+}
+
+.service-button {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
 
 
 
