@@ -2,7 +2,7 @@ import React from "react";
 import StackIcon from "tech-stack-icons";
 import HeroImage from "./assets/HeroImage.jpg";
 
-function MyHero() {
+function MyHero({ onGetStarted }) {
   const languages = [
     { name: "js", label: "JavaScript" },
     { name: "python", label: "Python" },
@@ -16,10 +16,20 @@ function MyHero() {
     { name: "rust", label: "Rust" },
   ];
 
+  const handleLearnMore = () => {
+    const targetSection =
+      document.getElementById("why-choose-us") ||
+      document.getElementById("courses");
+
+    if (targetSection) {
+      targetSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="hero-container">
       <div className="hero-content">
-        <span className="hero-badge">Practical Tech & Creative Training</span>
+        {/* <span className="hero-badge">Practical Tech & Creative Training</span> */}
 
         <h1 className="hero-title">
           Your Gateway to Tech and Creative
@@ -33,8 +43,12 @@ function MyHero() {
         </p>
 
         <div className="hero-buttons">
-          <button className="btn btn-primary">Get Started</button>
-          <button className="btn btn-secondary">Learn More</button>
+          <button className="btn btn-primary" onClick={onGetStarted}>
+            Get Started
+          </button>
+          <button className="btn btn-secondary" onClick={handleLearnMore}>
+            Learn More
+          </button>
         </div>
 
         <div className="hero-trust">

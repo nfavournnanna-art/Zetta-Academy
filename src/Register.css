@@ -1,0 +1,136 @@
+/* Registration Page Container */
+.register-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.25rem;
+  background-color: #f8fafc;
+}
+
+/* Registration Card */
+.register-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: #ffffff;
+  color: #0f172a;
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.back-btn:hover {
+  opacity: 0.75;
+}
+
+.register-card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.register-card > p {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-bottom: 1.75rem;
+}
+
+/* Form Layout & Inputs */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.register-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.register-form input,
+.register-form select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.register-form input::placeholder {
+  color: #94a3b8;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.register-form .btn-primary {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* Success State */
+.register-success {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.register-success h2 {
+  color: #16a34a;
+  margin-bottom: 0.75rem;
+}
+
+.register-success p {
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .register-section {
+    padding: 2.5rem 1rem;
+    align-items: flex-start;
+  }
+
+  .register-card {
+    padding: 2rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .register-card h2 {
+    font-size: 1.5rem;
+  }
+}

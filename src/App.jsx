@@ -19,11 +19,19 @@ import TechBlog from "./pages/TechBlog.jsx";
 import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
 import WhatsAppButton from "./component/WhatsAppButton.jsx";
+import Register from "./Register";
 
 function HomePage() {
+
+   const [showRegister, setShowRegister] = useState(false);
+
+   if (showRegister) {
+     return <Register onBack={() => setShowRegister(false)} />;
+  }
+  
   return (
     <>
-      <MyHero />
+      <MyHero onGetStarted={() => setShowRegister(true)} />
       <WhyChooseUs />
       <OurServices />
       <Testimonials />

@@ -1009,6 +1009,11 @@ button{
   opacity: 0.8;
   margin-bottom: 1.75rem;
 }
+#why-choose-us,
+#courses {
+  scroll-margin-top: 85px; /* Adjust to match your navbar height */
+}
+
 
 /* Updated icon item to hold icon + mobile-friendly label */
 .tech-icon-item {

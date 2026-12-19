@@ -28,7 +28,11 @@ function WhyChooseUs() {
     },
   ];
   return (
-    <section className="why-choose-us-section">
+    <section
+      className="why-choose-us-section"
+      id="why-choose-us"
+      
+    >
       <div className="section-header">
         <h2 className="section-title">
           Why Choose <span className="logo-main-inline">ZETTA ACADEMY</span>?
@@ -38,7 +42,7 @@ function WhyChooseUs() {
           industry-ready experts.
         </p>
       </div>
-{/* For the features card */}
+      {/* For the features card */}
       <div className="features-grid">
         {features.map((item, index) => (
           <div key={index} className="feature-card">
@@ -48,7 +52,6 @@ function WhyChooseUs() {
           </div>
         ))}
       </div>
-
     </section>
   );
 }
