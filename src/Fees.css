@@ -1,0 +1,235 @@
+.fees-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem;
+  scroll-margin-top: 85px;
+}
+
+.fees-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3.25rem;
+}
+
+.fees-eyebrow {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.1);
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.fees-title {
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #dce1ec;
+  margin-bottom: 0.75rem;
+}
+
+.fees-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #d8e1ee;
+}
+
+/* 3-Column Pricing Grid */
+.fees-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.fee-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fee-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+}
+
+/* Highlighted Popular Card */
+.fee-card-featured {
+  background: linear-gradient(165deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 20px 45px rgba(37, 99, 235, 0.18);
+}
+
+.fee-badge {
+  align-self: flex-start;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.1);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.fee-card-featured .fee-badge {
+  color: #ffffff;
+  background-color: #2563eb;
+}
+
+.fee-plan-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #49535e;
+}
+
+.fee-price-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fee-card-featured .fee-price-wrapper {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.fee-price {
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+}
+
+.fee-card-featured .fee-price {
+  color: #ffffff;
+}
+
+.fee-duration {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.35rem;
+}
+
+.fee-card-featured .fee-duration {
+  color: #93c5fd;
+}
+
+.fee-description {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+
+.fee-card-featured .fee-description {
+  color: #cbd5e1;
+}
+
+.fee-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.fee-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.fee-card-featured .fee-feature-item {
+  color: #e2e8f0;
+}
+
+.fee-check {
+  color: #2563eb;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.fee-card-featured .fee-check {
+  color: #60a5fa;
+}
+
+/* CTA Button */
+.fee-button {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.1);
+  border: 1.5px solid #2563eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.fee-button:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.fee-button-featured {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.fee-button-featured:hover {
+  background-color: #1d4ed8;
+}
+
+.fees-note {
+  text-align: center;
+  margin-top: 2.25rem;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.fees-link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 960px) {
+  .fees-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .fees-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .fee-card {
+    padding: 1.85rem 1.35rem;
+  }
+}

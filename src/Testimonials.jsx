@@ -14,69 +14,77 @@ function Testimonials() {
 
   const reviews = [
     {
-      avatar: <img src={image1} alt="" />,
+      avatar: image1,
       name: "Sarah Jerkins",
-      title: "Cyber security",
+      title: "Cyber Security",
       description:
-        " Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veritatis, iste, aliquid velit eligendi, asperiores atque nam repellendus recusandae nesciunt illo iusto tempore quis non consequatur in est perspiciatis rem. Tempore.",
+        "Zetta Academy gave me the practical labs and mentorship I needed to transition confidently into cybersecurity.",
     },
-
     {
-      avatar: <img src={image3} />,
+      avatar: image3,
       name: "Jerry Hopper",
       title: "Software Engineer",
       description:
-        " Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veritatis, iste, aliquid velit eligendi, asperiores atque nam repellendus recusandae nesciunt illo iusto tempore quis non consequatur in est perspiciatis rem. Tempore.",
+        "Building real full-stack projects with weekly code reviews helped me land my first software engineering role.",
     },
-
     {
-      avatar: <img src={img2} />,
+      avatar: img2,
       name: "Maholm Alex",
       title: "Data Analyst",
       description:
-        " Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veritatis, iste, aliquid velit eligendi, asperiores atque nam repellendus recusandae nesciunt illo iusto tempore quis non consequatur in est perspiciatis rem. Tempore.",
+        "The hands-on training in Python and data visualization made complex concepts easy to apply on real datasets.",
     },
   ];
 
   return (
-    <section className="testimonial-section">
+    <section id="testimonials" className="testimonial-section">
       <div className="testimonial-header">
-        <h2 className="testimonial-header-title ">
-          What our past students say
-        </h2>
-        <p className="testimonials-header-subtitle">reviews of our past students and their view about us</p>
+        <h2 className="testimonial-header-title">What our past students say</h2>
+        <p className="testimonials-header-subtitle">
+          Reviews of our past students and their view about us
+        </p>
       </div>
 
-      <div className="testimonial-grid">
-        {reviews.map((item, index) => (
-          <div className="testimonial-card">
-            {item.avatar}
+      {/* Auto-Scrolling Testimonial Marquee */}
+      <div className="testimonial-marquee">
+        <div className="testimonial-track">
+          {[...reviews, ...reviews].map((item, index) => (
+            <div className="testimonial-card" key={`${item.name}-${index}`}>
+              <div className="testimonial-profile">
+                <img
+                  src={item.avatar}
+                  alt={item.name}
+                  className="testimonial-avatar"
+                />
+                <div>
+                  <h3 className="testimonial-card-name">{item.name}</h3>
+                  <h4 className="testimonial-card-title">{item.title}</h4>
+                </div>
+              </div>
 
-            <h3 className="testimonial-card-name">{item.name}</h3>
-            <h4 className="testimonial-card-title">{item.title}</h4>
-            <p className="testiomonial-card-desc">{item.description}</p>
-            <span
-              className="testimonial-card-rating "
-              aria-label="5 colored stars"
-                >
-                    Rating:  
-              {starColors.map((color, index) => {
-                return (
+              <p className="testimonial-card-desc">"{item.description}"</p>
+
+              <div
+                className="testimonial-card-rating"
+                aria-label="5 colored stars"
+              >
+                <span className="rating-label">Rating: </span>
+                {starColors.map((color, starIdx) => (
                   <span
-                    key={index}
+                    key={starIdx}
                     style={{
                       color: color,
-                      fontSize: "24px",
-                      marginRight: "4px",
+                      fontSize: "20px",
+                      marginRight: "3px",
                     }}
                   >
-                     ★
+                    ★
                   </span>
-                );
-              })}
-            </span>
-          </div>
-        ))}
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
