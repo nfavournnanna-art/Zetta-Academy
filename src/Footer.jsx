@@ -1,6 +1,5 @@
 import React from "react";
-
-
+import { Link } from "react-router-dom";
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,40 +7,38 @@ function Footer() {
   return (
     <footer className="app-footer">
       <div className="footer-container">
-        
-        {/* Left Side: Modern Cyberpunk Logo */}
         <div className="footer-brand">
           <div className="logo-box">
             <span className="logo-main">ZETTA</span>
             <span className="logo-sub">ACADEMY</span>
           </div>
-          <p className="footer-tagline">Scaling technical talent and creative mastery for tomorrow's economy.</p>
+          <p className="footer-tagline">
+            Scaling technical talent and creative mastery for tomorrow's
+            economy.
+          </p>
         </div>
 
-        {/* Right Side: Quick Links Column Grid */}
         <div className="footer-links-grid">
           <div className="footer-column">
             <h4>Programs</h4>
-            <a href="#bootcamps">Bootcamps</a>
-            <a href="#enterprise">Enterprise Solutions</a>
-            <a href="#mentorship">1-on-1 Coaching</a>
+            <Link to="/bootcamps">Bootcamps</Link>
+            <Link to="/enterprise">Enterprise Solutions</Link>
+            <Link to="/coaching">1-on-1 Coaching</Link>
           </div>
           <div className="footer-column">
             <h4>Academy</h4>
-            <a href="#about">About Us</a>
-            <a href="#careers">Careers</a>
-            <a href="#blog">Tech Blog</a>
+            <Link to="/about">About Us</Link>
+            <Link to="/careers">Careers</Link>
+            <Link to="/blog">Tech Blog</Link>
           </div>
           <div className="footer-column">
             <h4>Legal</h4>
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#terms">Terms of Service</a>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Service</Link>
           </div>
         </div>
-
       </div>
 
-      {/* Bottom Copyright Strip */}
       <div className="footer-bottom">
         <p>&copy; {currentYear} Zetta Academy. All rights reserved.</p>
       </div>
@@ -49,8 +46,4 @@ function Footer() {
   );
 }
 
-
-
-
-
-export default Footer
+export default Footer;

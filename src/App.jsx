@@ -2,14 +2,13 @@ import { useState } from "react";
 import ScrollToTop from "./component/ScrollToTop.jsx";
 import "./index.css";
 import { Routes, Route } from "react-router-dom";
-import CourseDetails from "./pages/CourseDetails.jsx"; // Add this import at the top
 import MyNav from "./MyNav.jsx";
+import CourseDetails from "./pages/CourseDetails.jsx"; // Add this import at the top
 // import SignUpForm from "./component/SignUpForm.jsx";
 import MyHero from "./MyHero.jsx";
 import WhyChooseUs from "./WhyChooseUs.jsx";
 import OurServices from "./OurServices.jsx";
 import ServicePage from "./pages/ServicePage.jsx";
-
 import Testimonials from "./Testimonials.jsx";
 import FAQ from "./FAQ.jsx";
 import Fees from "./Fees.jsx";
@@ -22,6 +21,12 @@ import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
 import WhatsAppButton from "./component/WhatsAppButton.jsx";
 import Register from "./Register";
+import Bootcamps from "./pages/Bootcamps";
+import Enterprise from "./pages/Enterprise";
+import Coaching from "./pages/Coaching";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+
 
 
 function HomePage() {
@@ -64,6 +69,11 @@ export default function App() {
         <Route path="/blog" element={<TechBlog />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/bootcamps" element={<Bootcamps />} />
+        <Route path="/enterprise" element={<Enterprise />} />
+        <Route path="/coaching" element={<Coaching />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsOfService />} />
 
         <Route
           path="*"
