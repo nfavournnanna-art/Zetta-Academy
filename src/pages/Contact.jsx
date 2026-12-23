@@ -24,7 +24,7 @@ export default function Contact() {
         <div className="contact-info-grid">
           <div className="contact-item">
             <h4>📍 Location</h4>
-            <p>Benin City, Edo State, Nigeria</p>
+            <p>Abakaliki, Ebonyi State, Nigeria</p>
           </div>
           <div className="contact-item">
             <h4>📞 Phone / WhatsApp</h4>

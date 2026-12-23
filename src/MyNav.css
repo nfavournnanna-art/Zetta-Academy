@@ -1,14 +1,15 @@
 /* --- Base Desktop & Reset Structural Rules --- */
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.9rem 1.7rem;
-  background-color: #ffffff; /* Adjust color as needed */
-  position: relative;
+
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
   z-index: 1000;
-  
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
 }
+
 
 .logo-box {
   display: flex;

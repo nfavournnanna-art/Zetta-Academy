@@ -42,7 +42,7 @@ export default function SignUp() {
               type="text"
               name="fullName"
               className="form-input"
-              placeholder="e.g. Chinedu Okafor"
+              placeholder="e.g. John Doe"
               value={formData.fullName}
               onChange={handleChange}
               required
@@ -68,7 +68,7 @@ export default function SignUp() {
               type="tel"
               name="phone"
               className="form-input"
-              placeholder="e.g. 0801 234 5678"
+              placeholder="e.g. 0801 000 0000"
               value={formData.phone}
               onChange={handleChange}
               required

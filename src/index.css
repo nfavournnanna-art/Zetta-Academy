@@ -1626,6 +1626,122 @@ button{
   }
 }
 
+.service-detail-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 4rem;
+}
+
+.service-detail-hero {
+  text-align: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 3.5rem 2rem;
+  border-radius: 22px;
+  margin-bottom: 3rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+}
+
+.service-detail-badge {
+  display: inline-block;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.service-detail-title {
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.service-detail-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 58ch;
+  margin: 0 auto 2rem;
+}
+
+.service-detail-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.service-detail-contact {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.service-detail-contact:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-detail-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.service-detail-number {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.1);
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.service-detail-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.65rem;
+}
+
+.service-detail-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+.service-detail-footer {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 860px) {
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .service-detail-hero {
+    padding: 2.5rem 1.25rem;
+  }
+}
+
+
 
 
 

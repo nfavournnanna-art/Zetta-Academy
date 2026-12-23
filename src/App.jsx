@@ -8,6 +8,8 @@ import MyNav from "./MyNav.jsx";
 import MyHero from "./MyHero.jsx";
 import WhyChooseUs from "./WhyChooseUs.jsx";
 import OurServices from "./OurServices.jsx";
+import ServicePage from "./pages/ServicePage.jsx";
+
 import Testimonials from "./Testimonials.jsx";
 import FAQ from "./FAQ.jsx";
 import Fees from "./Fees.jsx";
@@ -20,6 +22,7 @@ import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
 import WhatsAppButton from "./component/WhatsAppButton.jsx";
 import Register from "./Register";
+
 
 function HomePage() {
 
@@ -47,10 +50,12 @@ export default function App() {
   return (
     <>
       <MyNav />
+      <ScrollToTop />
 
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<OurServices />} />
+        <Route path="/services/:serviceId" element={<ServicePage />} />
         <Route path="/about" element={<WhyChooseUs />} />
         <Route path="/courses/:courseId" element={<CourseDetails />} />
         <Route path="/apply" element={<Apply />} />

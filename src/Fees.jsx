@@ -9,7 +9,7 @@ function Fees() {
     {
       badge: "Starter Track",
       title: "Frontend & Creative Track",
-      price: "₦120,000",
+      price: "₦150,000",
       duration: "8 Weeks • Hybrid / Online",
       description:
         "Ideal for beginners starting with modern web interfaces and UI/UX foundations.",
@@ -43,7 +43,7 @@ function Fees() {
     {
       badge: "Flexible Plan",
       title: "1-on-1 Private Mentorship",
-      price: "₦80,000",
+      price: "₦150,000",
       duration: "Per Month • Custom Schedule",
       description:
         "Personalized coaching tailored to your exact learning pace or tech stack.",

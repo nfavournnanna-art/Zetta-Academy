@@ -53,7 +53,7 @@ export default function Apply() {
                 type="text"
                 name="fullName"
                 className="form-input"
-                placeholder="e.g. Chinedu Okafor"
+                placeholder="e.g. John Doe"
                 value={formData.fullName}
                 onChange={handleChange}
                 required
@@ -81,7 +81,7 @@ export default function Apply() {
                 type="tel"
                 name="phone"
                 className="form-input"
-                placeholder="e.g. 0801 234 5678"
+                placeholder="e.g. 0800 0000 000"
                 value={formData.phone}
                 onChange={handleChange}
                 required

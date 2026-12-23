@@ -12,10 +12,12 @@ function MyNav() {
 
   // Helper function to close mobile menu on any link click
   const closeMenu = () => setIsMenuOpen(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+ 
 
   return (
     <div>
-      <div className="nav-container">
+      <nav className="sticky-nav">
         {/* Make the logo clickable back to Home too */}
         <Link
           to="/"
@@ -89,7 +91,7 @@ function MyNav() {
                     fontSize: "25px",
                     fontFamily: "cursive",
                     padding: "0 15px",
-                    color: "blue"
+                    color: "blue",
                   }}
                 >
                   Courses
@@ -161,7 +163,7 @@ function MyNav() {
             </Link>
           </li>
         </ul>
-      </div>
+      </nav>
     </div>
   );
 }
