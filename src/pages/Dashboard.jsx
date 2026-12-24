@@ -20,7 +20,8 @@ export default function Dashboard() {
     setUser(JSON.parse(savedUser));
 
     // Fetch only this student's applications from Express + MongoDB
-    fetch("https://onrender.com", {
+    fetch("https://zetta-api.nfavournnanna.workers.dev
+", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

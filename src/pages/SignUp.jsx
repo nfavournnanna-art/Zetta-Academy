@@ -25,7 +25,8 @@ export default function SignUp() {
     setLoading(true);
 
     try {
-      const response = await fetch("https://onrender.com/api/auth/signup", {
+      const response = await fetch("https://zetta-api.nfavournnanna.workers.dev
+/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
