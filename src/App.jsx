@@ -26,6 +26,7 @@ import Enterprise from "./pages/Enterprise";
 import Coaching from "./pages/Coaching";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+import Dashboard from "./pages/Dashboard.jsx";
 
 
 
@@ -74,6 +75,7 @@ export default function App() {
         <Route path="/coaching" element={<Coaching />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/dashboard" element={<Dashboard />} />
 
         <Route
           path="*"

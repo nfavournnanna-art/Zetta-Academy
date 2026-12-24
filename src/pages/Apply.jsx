@@ -37,17 +37,20 @@ export default function Apply() {
     setError("");
 
     try {
-    const response = await fetch("https://workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        fullName: formData.fullName,
-        email: formData.email,
-        phone: formData.phone,
-        program: formData.course, // Maps 'course' to 'program' for MongoDB & Dashboard.jsx
-        schedule: formData.schedule,
-      }),
-    });
+    const response = await fetch(
+      "https://zetta-web.nfavournnanna" + ".workers.dev/api/apply",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          program: formData.course, // Maps 'course' to 'program' for MongoDB & Dashboard.jsx
+          schedule: formData.schedule,
+        }),
+      },
+    );
 
       const data = await response.json();
 

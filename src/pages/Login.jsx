@@ -20,8 +20,8 @@ export default function Login() {
     setLoading(true);
 
     try {
-   const response = await fetch("https://workers.dev", 
-  {
+   const response = await fetch("https://zetta-web.nfavournnanna" + ".workers.dev/api/auth/login", {
+
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
