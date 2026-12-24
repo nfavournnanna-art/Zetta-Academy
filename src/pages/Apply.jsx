@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./FormPages.css";
 
 export default function Apply() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -12,13 +14,57 @@ export default function Apply() {
     schedule: "Weekday Cohort",
   });
 
+  // Pre-fill name and email if the student is already logged in
+  useEffect(() => {
+    const savedUser = localStorage.getItem("user");
+    if (savedUser) {
+      const parsed = JSON.parse(savedUser);
+      setFormData((prev) => ({
+        ...prev,
+        fullName: parsed.fullName || "",
+        email: parsed.email || "",
+      }));
+    }
+  }, []);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("https://onrender.com/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          program: formData.course, // Maps 'course' to 'program' for MongoDB & Dashboard.jsx
+          schedule: formData.schedule,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+      } else {
+        setError(
+          data.message || "Something went wrong submitting your application.",
+        );
+      }
+    } catch (err) {
+      setError(
+        "Could not connect to server. Make sure your backend is running.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -30,6 +76,22 @@ export default function Apply() {
           upcoming tech cohort.
         </p>
 
+        {error && (
+          <div
+            style={{
+              backgroundColor: "rgba(239, 68, 68, 0.15)",
+              border: "1px solid #ef4444",
+              color: "#fca5a5",
+              padding: "12px",
+              borderRadius: "8px",
+              marginBottom: "16px",
+              fontSize: "0.9rem",
+            }}
+          >
+            {error}
+          </div>
+        )}
+
         {submitted ? (
           <div className="success-message">
             <strong>Application Received, {formData.fullName}!</strong>
@@ -39,8 +101,18 @@ export default function Apply() {
               <strong>{formData.phone}</strong> or{" "}
               <strong>{formData.email}</strong> within 24 hours with next steps.
             </p>
-            <div style={{ marginTop: "20px" }}>
-              <Link to="/" className="apply-course-btn">
+            <div
+              style={{
+                marginTop: "20px",
+                display: "flex",
+                gap: "12px",
+                flexWrap: "wrap",
+              }}
+            >
+              <Link to="/dashboard" className="apply-course-btn">
+                View in Dashboard
+              </Link>
+              <Link to="/" className="back-home-link">
                 Return to Home
               </Link>
             </div>
@@ -140,8 +212,9 @@ export default function Apply() {
                 type="submit"
                 className="apply-course-btn"
                 style={{ border: "none", cursor: "pointer" }}
+                disabled={loading}
               >
-                Submit Application
+                {loading ? "Submitting..." : "Submit Application"}
               </button>
               <Link to="/" className="back-home-link">
                 ← Back to Home

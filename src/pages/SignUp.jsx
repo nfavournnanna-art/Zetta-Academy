@@ -11,17 +11,46 @@ export default function SignUp() {
     password: "",
   });
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage(
-      `Account created for ${formData.fullName}! Redirecting to Log In...`,
-    );
-    setTimeout(() => navigate("/login"), 1800);
+    setMessage("");
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("https://onrender.com/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        setMessage(
+          `Account created for ${formData.fullName}! Redirecting to your dashboard...`,
+        );
+        setTimeout(() => navigate("/dashboard"), 1200);
+      } else {
+        setError(data.message || "Could not create account.");
+      }
+    } catch (err) {
+      setError(
+        "Could not connect to server. Make sure your backend is running.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -34,6 +63,21 @@ export default function SignUp() {
         </p>
 
         {message && <div className="alert-success">{message}</div>}
+        {error && (
+          <div
+            style={{
+              backgroundColor: "rgba(239, 68, 68, 0.15)",
+              border: "1px solid #ef4444",
+              color: "#fca5a5",
+              padding: "12px",
+              borderRadius: "8px",
+              marginBottom: "16px",
+              fontSize: "0.9rem",
+            }}
+          >
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -93,8 +137,8 @@ export default function SignUp() {
             className="form-actions"
             style={{ flexDirection: "column", alignItems: "stretch" }}
           >
-            <button type="submit" className="submit-btn">
-              Create Account
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "Creating Account..." : "Create Account"}
             </button>
           </div>
         </form>

@@ -6,15 +6,45 @@ export default function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage("Welcome back! Redirecting to your dashboard...");
-    setTimeout(() => navigate("/"), 1500);
+    setMessage("");
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("https://onrender.com/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        // Save session token & student info so Dashboard.jsx can read them
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        setMessage("Welcome back! Redirecting to your dashboard...");
+        setTimeout(() => navigate("/dashboard"), 1000);
+      } else {
+        setError(data.message || "Invalid email or password.");
+      }
+    } catch (err) {
+      setError(
+        "Could not connect to server. Make sure your backend is running.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -27,6 +57,21 @@ export default function Login() {
         </p>
 
         {message && <div className="alert-success">{message}</div>}
+        {error && (
+          <div
+            style={{
+              backgroundColor: "rgba(239, 68, 68, 0.15)",
+              border: "1px solid #ef4444",
+              color: "#fca5a5",
+              padding: "12px",
+              borderRadius: "8px",
+              marginBottom: "16px",
+              fontSize: "0.9rem",
+            }}
+          >
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -59,8 +104,8 @@ export default function Login() {
             className="form-actions"
             style={{ flexDirection: "column", alignItems: "stretch" }}
           >
-            <button type="submit" className="submit-btn">
-              Log In
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "Logging in..." : "Log In"}
             </button>
           </div>
         </form>

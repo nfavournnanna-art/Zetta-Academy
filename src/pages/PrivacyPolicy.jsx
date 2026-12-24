@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
       <div className="za-legal-wrapper">
         <div className="za-legal-card">
           <p>
-            <strong>Zetta Academy</strong> ("we," "our," or "us") processes
+            <strong>Zetta Academy</strong>  processes
             personal data in accordance with the{" "}
             <strong>Nigeria Data Protection Act (NDPA)</strong> and
             international best practices. This policy explains how we handle
