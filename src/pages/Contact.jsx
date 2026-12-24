@@ -23,8 +23,7 @@ export default function Contact() {
     setError("");
 
     try {
-      const response = await fetch("https://zetta-api.nfavournnanna.workers.dev
-/api/contact", {
+      const response = await fetch("https://workers.dev", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

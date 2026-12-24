@@ -20,16 +20,15 @@ export default function Dashboard() {
     setUser(JSON.parse(savedUser));
 
     // Fetch only this student's applications from Express + MongoDB
-    fetch("https://zetta-api.nfavournnanna.workers.dev
-", {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success) setApplications(data.data);
-      })
-      .catch((err) => console.error("Dashboard fetch error:", err))
-      .finally(() => setLoading(false));
+ fetch("https://workers.dev", {
+   headers: { Authorization: `Bearer ${token}` },
+ })
+   .then((res) => res.json())
+   .then((data) => {
+     if (data.success) setApplications(data.data);
+   })
+   .catch((err) => console.error("Dashboard fetch error:", err))
+   .finally(() => setLoading(false));
   }, [navigate]);
 
   const handleLogout = () => {
