@@ -29,10 +29,15 @@ export default function Login() {
 
       const data = await response.json();
 
-      if (data.success) {
-        // Save session token & student info so Dashboard.jsx can read them
+          if (data.success) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
+
+        const isAdmin = data.user?.email?.toLowerCase() === "your-actual-email@gmail.com";
+        setMessage(isAdmin ? "Welcome Admin! Opening Admin Dashboard..." : "Welcome back! Redirecting to your dashboard...");
+        setTimeout(() => navigate(isAdmin ? "/admin" : "/dashboard"), 1000);
+      }
+
 
         setMessage("Welcome back! Redirecting to your dashboard...");
         setTimeout(() => navigate("/dashboard"), 1000);
