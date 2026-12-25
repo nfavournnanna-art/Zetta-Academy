@@ -20,33 +20,35 @@ export default function Login() {
     setLoading(true);
 
     try {
-   const response = await fetch("https://zetta-web.nfavournnanna" + ".workers.dev/api/auth/login", {
-
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        "https://workers.dev",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        }
+      );
 
       const data = await response.json();
 
-          if (data.success) {
+      if (data.success) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
-        const isAdmin = data.user?.email?.toLowerCase() === "your-actual-email@gmail.com";
-        setMessage(isAdmin ? "Welcome Admin! Opening Admin Dashboard..." : "Welcome back! Redirecting to your dashboard...");
+        const isAdmin =
+          data.user?.email?.toLowerCase() === "nfavournnanna@gmail.com";
+        setMessage(
+          isAdmin
+            ? "Welcome Admin! Opening Admin Dashboard..."
+            : "Welcome back! Redirecting to your dashboard..."
+        );
         setTimeout(() => navigate(isAdmin ? "/admin" : "/dashboard"), 1000);
-      }
-
-
-        setMessage("Welcome back! Redirecting to your dashboard...");
-        setTimeout(() => navigate("/dashboard"), 1000);
       } else {
         setError(data.message || "Invalid email or password.");
       }
     } catch (err) {
       setError(
-        "Could not connect to server. Make sure your backend is running.",
+        "Could not connect to server. Make sure your backend is running."
       );
     } finally {
       setLoading(false);
