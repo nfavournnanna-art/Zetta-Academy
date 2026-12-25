@@ -1,10 +1,9 @@
-import { useState } from "react";
+import React, { useState, Suspense, lazy } from "react";
 import ScrollToTop from "./component/ScrollToTop.jsx";
 import "./index.css";
 import { Routes, Route } from "react-router-dom";
 import MyNav from "./MyNav.jsx";
-import CourseDetails from "./pages/CourseDetails.jsx"; // Add this import at the top
-// import SignUpForm from "./component/SignUpForm.jsx";
+import CourseDetails from "./pages/CourseDetails.jsx";
 import MyHero from "./MyHero.jsx";
 import WhyChooseUs from "./WhyChooseUs.jsx";
 import OurServices from "./OurServices.jsx";
@@ -28,16 +27,15 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import Dashboard from "./pages/Dashboard.jsx";
 
-
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
 
 function HomePage() {
+  const [showRegister, setShowRegister] = useState(false);
 
-   const [showRegister, setShowRegister] = useState(false);
-
-   if (showRegister) {
-     return <Register onBack={() => setShowRegister(false)} />;
+  if (showRegister) {
+    return <Register onBack={() => setShowRegister(false)} />;
   }
-  
+
   return (
     <>
       <MyHero />
@@ -76,7 +74,14 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
         <Route path="/dashboard" element={<Dashboard />} />
-
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<div style={{ padding: "120px 20px", textAlign: "center" }}>Loading Admin Dashboard...</div>}>
+              <AdminDashboard />
+            </Suspense>
+          }
+        />
         <Route
           path="*"
           element={
@@ -87,8 +92,8 @@ export default function App() {
           }
         />
       </Routes>
-      <WhatsAppButton />
 
+      <WhatsAppButton />
       <Footer />
     </>
   );
