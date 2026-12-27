@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./AcademyPages.css";
+import "./Dashboard.css";
+
+const API_BASE = "https://zetta-web.nfavournnanna" + ".workers.dev";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -19,16 +21,15 @@ export default function Dashboard() {
 
     setUser(JSON.parse(savedUser));
 
-    // Fetch only this student's applications from Express + MongoDB
- fetch("https://zetta-web.nfavournnanna" + ".workers.dev/api/my-applications", {
-   headers: { Authorization: `Bearer ${token}` },
- })
-   .then((res) => res.json())
-   .then((data) => {
-     if (data.success) setApplications(data.data);
-   })
-   .catch((err) => console.error("Dashboard fetch error:", err))
-   .finally(() => setLoading(false));
+    fetch(`${API_BASE}/api/my-applications`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) setApplications(data.data);
+      })
+      .catch((err) => console.error("Dashboard fetch error:", err))
+      .finally(() => setLoading(false));
   }, [navigate]);
 
   const handleLogout = () => {
@@ -37,106 +38,84 @@ export default function Dashboard() {
     navigate("/login");
   };
 
+  const getStatusBadgeClass = (status) => {
+    const s = (status || "").toLowerCase();
+    if (s === "approved") return "st-badge st-badge-approved";
+    if (s === "paid") return "st-badge st-badge-paid";
+    if (s === "rejected") return "st-badge st-badge-rejected";
+    return "st-badge st-badge-submitted";
+  };
+
   if (!user) return null;
 
   const latestApp = applications[0];
+  const initial = (user.fullName || user.email || "S").charAt(0).toUpperCase();
 
   return (
-    <div className="za-page">
-      {/* Top Student Bar */}
-      <section
-        className="za-hero"
-        style={{ padding: "3rem 1.5rem", textAlign: "left" }}
-      >
-        <div
-          style={{
-            maxWidth: "1150px",
-            margin: "0 auto",
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "1rem",
-          }}
-        >
-          <div>
-            <span className="za-badge">Student Portal</span>
-            <h1 style={{ fontSize: "2rem", margin: "0.25rem 0" }}>
-              Welcome back, {user.fullName}
-            </h1>
-            <p style={{ margin: 0, fontSize: "0.95rem" }}>{user.email}</p>
+    <div className="student-dashboard">
+      {/* Top Student Hero Banner */}
+      <section className="student-hero">
+        <div className="student-hero-inner">
+          <div className="student-profile-group">
+            <div className="student-avatar">{initial}</div>
+            <div>
+              <span className="student-portal-tag">Student Portal</span>
+              <h1>Welcome back, {user.fullName}</h1>
+              <p className="student-hero-email">{user.email}</p>
+            </div>
           </div>
+
           <button
+            type="button"
             onClick={handleLogout}
-            className="za-btn-outline"
-            style={{
-              color: "#ffffff",
-              borderColor: "#475569",
-              background: "transparent",
-              cursor: "pointer",
-            }}
+            className="student-logout-btn"
           >
             Log Out
           </button>
         </div>
       </section>
 
-      <div className="za-container">
+      <div className="student-container">
         {/* 3 Overview Cards */}
-        <div className="za-grid" style={{ marginBottom: "3rem" }}>
-          <div className="za-card">
-            <span className="za-pill" style={{ alignSelf: "flex-start" }}>
-              Current Program
-            </span>
-            <h3 style={{ marginTop: "0.75rem" }}>
-              {latestApp ? latestApp.program : "No Program Selected"}
-            </h3>
-            <p style={{ margin: 0 }}>
+        <div className="student-kpi-grid">
+          <div className="student-card student-kpi-card">
+            <div>
+              <span className="student-card-label">Current Program</span>
+              <h3>
+                {latestApp
+                  ? latestApp.program || latestApp.course
+                  : "No Program Selected"}
+              </h3>
+            </div>
+            <p className="student-card-desc">
               {latestApp
-                ? `Applied on ${new Date(latestApp.createdAt).toLocaleDateString()}`
+                ? `Applied on ${new Date(latestApp.createdAt).toLocaleDateString("en-NG")}`
                 : "Explore our bootcamps or 1-on-1 coaching to begin."}
             </p>
           </div>
 
-          <div className="za-card">
-            <span className="za-pill" style={{ alignSelf: "flex-start" }}>
-              Application Status
-            </span>
-            <h3 style={{ marginTop: "0.75rem" }}>
-              {latestApp ? latestApp.status : "Not Started"}
-            </h3>
-            <p style={{ margin: 0 }}>
-              {latestApp?.status === "Paid"
-                ? "Full curriculum and live class links unlocked."
-                : "Complete your application or tuition payment to unlock classes."}
+          <div className="student-card student-kpi-card">
+            <div>
+              <span className="student-card-label">Application Status</span>
+              <h3>{latestApp ? latestApp.status : "Not Started"}</h3>
+            </div>
+            <p className="student-card-desc">
+              {latestApp?.status === "Approved" || latestApp?.status === "Paid"
+                ? "Your application is approved! Check your email for onboarding details."
+                : "Complete your application or await admin review to unlock classes."}
             </p>
           </div>
 
-          <div className="za-card">
-            <span className="za-pill" style={{ alignSelf: "flex-start" }}>
-              Quick Actions
-            </span>
-            <h3 style={{ marginTop: "0.75rem" }}>Need Guidance?</h3>
-            <div
-              style={{
-                display: "flex",
-                gap: "0.75rem",
-                flexWrap: "wrap",
-                marginTop: "0.5rem",
-              }}
-            >
-              <Link
-                to="/apply"
-                className="za-btn-primary"
-                style={{ padding: "0.6rem 1rem", fontSize: "0.9rem" }}
-              >
+          <div className="student-card student-kpi-card">
+            <div>
+              <span className="student-card-label">Quick Actions</span>
+              <h3>Need Guidance?</h3>
+            </div>
+            <div className="student-actions-row">
+              <Link to="/apply" className="student-btn-primary">
                 New Application
               </Link>
-              <Link
-                to="/coaching"
-                className="za-btn-outline"
-                style={{ padding: "0.6rem 1rem", fontSize: "0.9rem" }}
-              >
+              <Link to="/coaching" className="student-btn-outline">
                 Book 1-on-1
               </Link>
             </div>
@@ -144,46 +123,44 @@ export default function Dashboard() {
         </div>
 
         {/* Applications & Enrollments History */}
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>
-          My Applications & Enrollments
-        </h2>
-        <div className="za-card" style={{ overflowX: "auto" }}>
+        <div className="student-section-header">
+          <h2>My Applications & Enrollments</h2>
+        </div>
+
+        <div className="student-card">
           {loading ? (
-            <p>Loading your records...</p>
+            <div className="student-empty-state">
+              <p>Loading your records...</p>
+            </div>
           ) : applications.length === 0 ? (
-            <p style={{ margin: 0 }}>
-              You haven't submitted any applications yet.{" "}
-              <Link to="/bootcamps">Browse Bootcamps</Link> to get started.
-            </p>
+            <div className="student-empty-state">
+              <p>You haven't submitted any applications yet.</p>
+              <Link to="/bootcamps" className="student-btn-primary">
+                Browse Bootcamps
+              </Link>
+            </div>
           ) : (
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                textAlign: "left",
-              }}
-            >
+            <table className="student-table">
               <thead>
-                <tr style={{ borderBottom: "2px solid #e2e8f0" }}>
-                  <th style={{ padding: "0.75rem" }}>Program / Track</th>
-                  <th style={{ padding: "0.75rem" }}>Date Submitted</th>
-                  <th style={{ padding: "0.75rem" }}>Status</th>
+                <tr>
+                  <th>Program / Track</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
                 {applications.map((app) => (
-                  <tr
-                    key={app._id}
-                    style={{ borderBottom: "1px solid #f1f5f9" }}
-                  >
-                    <td style={{ padding: "0.75rem", fontWeight: 600 }}>
-                      {app.program}
+                  <tr key={app._id}>
+                    <td data-label="Program / Track">
+                      <strong>{app.program || app.course || "Bootcamp"}</strong>
                     </td>
-                    <td style={{ padding: "0.75rem", color: "#475569" }}>
-                      {new Date(app.createdAt).toLocaleDateString()}
+                    <td data-label="Date Submitted">
+                      {new Date(app.createdAt).toLocaleDateString("en-NG")}
                     </td>
-                    <td style={{ padding: "0.75rem" }}>
-                      <span className="za-pill">{app.status}</span>
+                    <td data-label="Status">
+                      <span className={getStatusBadgeClass(app.status)}>
+                        {app.status}
+                      </span>
                     </td>
                   </tr>
                 ))}
