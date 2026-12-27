@@ -1,5 +1,5 @@
 import React from "react";
-import "./Fees.css"
+import "./Fees.css";
 import { useNavigate } from "react-router-dom";
 
 function Fees() {
@@ -21,6 +21,7 @@ function Fees() {
         "Certificate of Completion",
       ],
       cta: "Enroll Now",
+      targetRoute: `/apply?course=${encodeURIComponent("Front End Web Development")}`,
       featured: false,
     },
     {
@@ -38,6 +39,7 @@ function Fees() {
         "Capstone Team Project & Internship Support",
       ],
       cta: "Apply for Cohort",
+      targetRoute: `/apply?course=${encodeURIComponent("Full Stack Software Development")}`,
       featured: true,
     },
     {
@@ -55,6 +57,7 @@ function Fees() {
         "Flexible Weekday or Weekend Hours",
       ],
       cta: "Book Mentorship",
+      targetRoute: "/coaching",
       featured: false,
     },
   ];
@@ -62,7 +65,6 @@ function Fees() {
   return (
     <section id="fees" className="fees-section">
       <div className="fees-header">
-        {/* <span className="fees-eyebrow">Transparent Tuition</span> */}
         <h2 className="fees-title">Flexible Training Plans & Fees</h2>
         <p className="fees-subtitle">
           Invest in practical, career-focused skills with flexible installment
@@ -100,7 +102,7 @@ function Fees() {
               className={`fee-button ${
                 plan.featured ? "fee-button-featured" : ""
               }`}
-              onClick={() => navigate("/apply")}
+              onClick={() => navigate(plan.targetRoute)}
             >
               {plan.cta}
             </button>
