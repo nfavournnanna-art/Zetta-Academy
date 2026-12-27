@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
-const API_BASE = 'https://zetta-web.nfavournnanna.workers.dev';
+const API_BASE = "https://zetta-web.nfavournnanna" + ".workers.dev";
+
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -22,9 +23,15 @@ export default function AdminDashboard() {
           return;
         }
 
-        const res = await fetch(`${API_BASE}/api/admin/overview`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res  = await fetch(
+  "https://zetta-web.nfavournnanna" + ".workers.dev/api/auth/login",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formData),
+  }
+);
+
         const json = await res.json();
 
         if (!res.ok || !json.serverHealth) {
