@@ -1,13 +1,34 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./FormPages.css";
+
+const API_BASE = "https://zetta-web.nfavournnanna" + ".workers.dev";
+const ADMIN_EMAIL = "nfavournnanna@gmail.com";
 
 export default function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Redirect automatically if already logged in
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
+    if (token && savedUser) {
+      try {
+        const parsedUser = JSON.parse(savedUser);
+        const isAdmin =
+          parsedUser?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        navigate(isAdmin ? "/admin" : "/dashboard", { replace: true });
+      } catch {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+      }
+    }
+  }, [navigate]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,17 +41,11 @@ export default function Login() {
     setLoading(true);
 
     try {
-           const response = await fetch(
-             "https://zetta-web.nfavournnanna" + ".workers.dev/api/auth/login",
-             {
-               method: "POST",
-               headers: { "Content-Type": "application/json" },
-               body: JSON.stringify(formData),
-             },
-           );
-
-
-
+      const response = await fetch(`${API_BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
       const data = await response.json();
 
@@ -39,19 +54,19 @@ export default function Login() {
         localStorage.setItem("user", JSON.stringify(data.user));
 
         const isAdmin =
-          data.user?.email?.toLowerCase() === "nfavournnanna@gmail.com";
+          data.user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
         setMessage(
           isAdmin
             ? "Welcome Admin! Opening Admin Dashboard..."
-            : "Welcome back! Redirecting to your dashboard..."
+            : "Welcome back! Redirecting to your dashboard...",
         );
-        setTimeout(() => navigate(isAdmin ? "/admin" : "/dashboard"), 1000);
+        setTimeout(() => navigate(isAdmin ? "/admin" : "/dashboard"), 900);
       } else {
         setError(data.message || "Invalid email or password.");
       }
-    } catch (err) {
+    } catch {
       setError(
-        "Could not connect to server. Make sure your backend is running."
+        "Could not connect to server. Please check your internet connection.",
       );
     } finally {
       setLoading(false);
@@ -61,9 +76,9 @@ export default function Login() {
   return (
     <div className="form-page-wrapper">
       <div className="form-card" style={{ maxWidth: "480px" }}>
-        <h1 className="form-page-title">Student Log In</h1>
+        <h1 className="form-page-title">Account Log In</h1>
         <p className="form-page-subtitle">
-          Welcome back to Zetta Academy. Sign in to access your classes and
+          Welcome back to Zetta Academy. Sign in to access your portal and
           materials.
         </p>
 
@@ -100,15 +115,36 @@ export default function Login() {
 
           <div className="form-group">
             <label className="form-label">Password</label>
-            <input
-              type="password"
-              name="password"
-              className="form-input"
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
+            <div style={{ position: "relative" }}>
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                className="form-input"
+                placeholder="Enter your password"
+                value={formData.password}
+                onChange={handleChange}
+                style={{ paddingRight: "64px" }}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                style={{
+                  position: "absolute",
+                  right: "12px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  background: "transparent",
+                  border: "none",
+                  color: "#38bdf8",
+                  fontSize: "0.82rem",
+                  fontWeight: "600",
+                  cursor: "pointer",
+                }}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
 
           <div
