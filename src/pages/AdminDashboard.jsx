@@ -221,11 +221,11 @@ export default function AdminDashboard() {
                 <tbody>
                   {data.recentStudents.map((s) => (
                     <tr key={s.id}>
-                      <td>
+                      <td data-label="Name">
                         <strong>{s.name}</strong>
                       </td>
-                      <td>{s.course}</td>
-                      <td>
+                      <td data-label="Email">{s.course}</td>
+                      <td data-label="Status">
                         <span className={getBadgeClass(s.status)}>
                           {s.status}
                         </span>
@@ -258,19 +258,19 @@ export default function AdminDashboard() {
                 <tbody>
                   {data.recentPayments.map((p) => (
                     <tr key={p.id}>
-                      <td>
+                      <td data-label="ID">
                         <code>{p.id}</code>
                       </td>
-                      <td>
+                      <td data-label="Applicant">
                         <strong>{p.student}</strong>
                       </td>
-                      <td>{p.amount}</td>
-                      <td>
+                      <td data-label="Program">{p.amount}</td>
+                      <td data-label="Status">
                         <span className={getBadgeClass(p.status)}>
                           {p.status}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Action">
                         <div className="admin-action-group">
                           <button
                             type="button"
