@@ -1,11 +1,7 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import "./CourseDetails.css"
+import "./CourseDetails.css";
 
-// import React from "react";
-// import { useParams, Link } from "react-router-dom";
-
-// Course data matching your MyNav.jsx links
 const coursesData = {
   "digital-marketing": {
     title: "Digital Marketing",
@@ -113,9 +109,6 @@ const coursesData = {
   },
 };
 
-
-// ... (keep your existing coursesData object right here) ...
-
 export default function CourseDetails() {
   const { courseId } = useParams();
   const course = coursesData[courseId];
@@ -155,7 +148,10 @@ export default function CourseDetails() {
         </ul>
 
         <div className="course-actions">
-          <Link to="/apply" className="apply-course-btn">
+          <Link
+            to={`/apply?course=${encodeURIComponent(course.title)}`}
+            className="apply-course-btn"
+          >
             Apply for {course.title}
           </Link>
           <Link to="/" className="back-home-link">
