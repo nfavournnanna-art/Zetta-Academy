@@ -67,13 +67,21 @@ export default function AdminDashboard() {
 
   const isOnline = data.serverHealth.status === "Online";
 
+  const whiteCardStyle = {
+    background: "#ffffff",
+    color: "#0f172a",
+    borderRadius: "8px",
+    boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
+  };
+
   return (
     <div
       style={{
         display: "flex",
         minHeight: "100vh",
         fontFamily: "sans-serif",
-        background: "#f8fafc",
+        background: "#04498d",
+        color: "#0f172a",
         paddingTop: "70px",
       }}
     >
@@ -82,11 +90,17 @@ export default function AdminDashboard() {
         style={{
           width: "240px",
           background: "#0f172a",
-          color: "#fff",
+          color: "#ffffff",
           padding: "1.5rem",
         }}
       >
-        <h2 style={{ marginBottom: "2rem", fontSize: "1.25rem" }}>
+        <h2
+          style={{
+            marginBottom: "2rem",
+            fontSize: "1.25rem",
+            color: "#ffffff",
+          }}
+        >
           Zetta Academy
         </h2>
         {["overview", "students", "courses", "payments", "logs"].map((tab) => (
@@ -100,7 +114,7 @@ export default function AdminDashboard() {
               padding: "0.75rem 1rem",
               marginBottom: "0.5rem",
               background: activeTab === tab ? "#1e293b" : "transparent",
-              color: "#fff",
+              color: "#ffffff",
               border: "none",
               borderRadius: "6px",
               cursor: "pointer",
@@ -117,13 +131,11 @@ export default function AdminDashboard() {
         {/* Top Server Health Banner (UptimeRobot Live Data) */}
         <div
           style={{
+            ...whiteCardStyle,
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            background: "#fff",
             padding: "1rem 1.5rem",
-            borderRadius: "8px",
-            boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
             marginBottom: "1.5rem",
           }}
         >
@@ -155,45 +167,45 @@ export default function AdminDashboard() {
             marginBottom: "2rem",
           }}
         >
-          <div
-            style={{
-              background: "#fff",
-              padding: "1.5rem",
-              borderRadius: "8px",
-            }}
-          >
+          <div style={{ ...whiteCardStyle, padding: "1.5rem" }}>
             <div style={{ color: "#64748b", fontSize: "0.875rem" }}>
               Total Students
             </div>
-            <div style={{ fontSize: "1.75rem", fontWeight: "bold" }}>
+            <div
+              style={{
+                fontSize: "1.75rem",
+                fontWeight: "bold",
+                color: "#0f172a",
+              }}
+            >
               {data.stats.totalStudents}
             </div>
           </div>
-          <div
-            style={{
-              background: "#fff",
-              padding: "1.5rem",
-              borderRadius: "8px",
-            }}
-          >
+          <div style={{ ...whiteCardStyle, padding: "1.5rem" }}>
             <div style={{ color: "#64748b", fontSize: "0.875rem" }}>
               Applications
             </div>
-            <div style={{ fontSize: "1.75rem", fontWeight: "bold" }}>
+            <div
+              style={{
+                fontSize: "1.75rem",
+                fontWeight: "bold",
+                color: "#0f172a",
+              }}
+            >
               {data.stats.activeCourses}
             </div>
           </div>
-          <div
-            style={{
-              background: "#fff",
-              padding: "1.5rem",
-              borderRadius: "8px",
-            }}
-          >
+          <div style={{ ...whiteCardStyle, padding: "1.5rem" }}>
             <div style={{ color: "#64748b", fontSize: "0.875rem" }}>
               Inquiries
             </div>
-            <div style={{ fontSize: "1.75rem", fontWeight: "bold" }}>
+            <div
+              style={{
+                fontSize: "1.75rem",
+                fontWeight: "bold",
+                color: "#0f172a",
+              }}
+            >
               {data.stats.monthlyRevenue}
             </div>
           </div>
@@ -203,18 +215,20 @@ export default function AdminDashboard() {
         {(activeTab === "overview" || activeTab === "students") && (
           <section
             style={{
-              background: "#fff",
+              ...whiteCardStyle,
               padding: "1.5rem",
-              borderRadius: "8px",
               marginBottom: "1.5rem",
             }}
           >
-            <h3>Recent Registered Users</h3>
+            <h3 style={{ color: "#0f172a", marginTop: 0 }}>
+              Recent Registered Users
+            </h3>
             <table
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
                 marginTop: "1rem",
+                color: "#0f172a",
               }}
             >
               <thead>
@@ -222,6 +236,7 @@ export default function AdminDashboard() {
                   style={{
                     textAlign: "left",
                     borderBottom: "1px solid #e2e8f0",
+                    color: "#475569",
                   }}
                 >
                   <th style={{ padding: "0.5rem" }}>Name</th>
@@ -247,18 +262,20 @@ export default function AdminDashboard() {
           activeTab === "courses") && (
           <section
             style={{
-              background: "#fff",
+              ...whiteCardStyle,
               padding: "1.5rem",
-              borderRadius: "8px",
               marginBottom: "1.5rem",
             }}
           >
-            <h3>Recent Applications</h3>
+            <h3 style={{ color: "#0f172a", marginTop: 0 }}>
+              Recent Applications
+            </h3>
             <table
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
                 marginTop: "1rem",
+                color: "#0f172a",
               }}
             >
               <thead>
@@ -266,6 +283,7 @@ export default function AdminDashboard() {
                   style={{
                     textAlign: "left",
                     borderBottom: "1px solid #e2e8f0",
+                    color: "#475569",
                   }}
                 >
                   <th style={{ padding: "0.5rem" }}>ID</th>
@@ -297,7 +315,13 @@ export default function AdminDashboard() {
               borderRadius: "8px",
             }}
           >
-            <h3 style={{ color: "#fff", marginBottom: "0.75rem" }}>
+            <h3
+              style={{
+                color: "#ffffff",
+                marginBottom: "0.75rem",
+                marginTop: 0,
+              }}
+            >
               Recent Inquiries & Activity Logs
             </h3>
             {data.logs.map((log, i) => (
@@ -307,6 +331,7 @@ export default function AdminDashboard() {
                   fontFamily: "monospace",
                   fontSize: "0.875rem",
                   marginBottom: "0.35rem",
+                  color: "#e2e8f0",
                 }}
               >
                 [{log.time}] <strong>{log.level}</strong>: {log.message}
