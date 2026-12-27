@@ -1,7 +1,7 @@
 import React from "react";
 
 export default function WhatsAppButton() {
-  const url = new URL("https://whatsapp.com");
+  const url = new URL("https://wa.me/2349055887315");
   url.searchParams.set("phone", "2349055887315");
   url.searchParams.set(
     "text",
