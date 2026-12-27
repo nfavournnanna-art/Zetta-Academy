@@ -65,11 +65,11 @@ export default function Contact() {
           </div>
           <div className="contact-item">
             <h4>📞 Phone / WhatsApp</h4>
-            <p>+234 800 000 0000</p>
+            <p>+2349055887315</p>
           </div>
           <div className="contact-item">
             <h4>✉️ Email</h4>
-            <p>admissions@zettaacademy.com</p>
+            <p>nfavournnanna@gmail.com</p>
           </div>
         </div>
 
