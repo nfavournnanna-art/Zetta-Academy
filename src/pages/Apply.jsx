@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import "./FormPages.css";
 
+const API_BASE = "https://zetta-web.nfavournnanna" + ".workers.dev";
+
 export default function Apply() {
+  const [searchParams] = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -10,7 +13,7 @@ export default function Apply() {
     fullName: "",
     email: "",
     phone: "",
-    course: "Front End Web Development",
+    course: searchParams.get("course") || "Front End Web Development",
     schedule: "Weekday Cohort",
   });
 
@@ -18,12 +21,16 @@ export default function Apply() {
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
     if (savedUser) {
-      const parsed = JSON.parse(savedUser);
-      setFormData((prev) => ({
-        ...prev,
-        fullName: parsed.fullName || "",
-        email: parsed.email || "",
-      }));
+      try {
+        const parsed = JSON.parse(savedUser);
+        setFormData((prev) => ({
+          ...prev,
+          fullName: parsed.fullName || "",
+          email: parsed.email || "",
+        }));
+      } catch {
+        localStorage.removeItem("user");
+      }
     }
   }, []);
 
@@ -37,20 +44,17 @@ export default function Apply() {
     setError("");
 
     try {
-    const response = await fetch(
-      "https://zetta-web.nfavournnanna" + ".workers.dev/api/apply",
-      {
+      const response = await fetch(`${API_BASE}/api/apply`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: formData.fullName,
           email: formData.email,
           phone: formData.phone,
-          program: formData.course, // Maps 'course' to 'program' for MongoDB & Dashboard.jsx
+          program: formData.course,
           schedule: formData.schedule,
         }),
-      },
-    );
+      });
 
       const data = await response.json();
 
@@ -61,9 +65,9 @@ export default function Apply() {
           data.message || "Something went wrong submitting your application.",
         );
       }
-    } catch (err) {
+    } catch {
       setError(
-        "Could not connect to server. Make sure your backend is running.",
+        "Could not connect to server. Please check your internet connection.",
       );
     } finally {
       setLoading(false);
@@ -156,7 +160,7 @@ export default function Apply() {
                 type="tel"
                 name="phone"
                 className="form-input"
-                placeholder="e.g. 0800 0000 000"
+                placeholder="e.g. 0800 000 0000"
                 value={formData.phone}
                 onChange={handleChange}
                 required
