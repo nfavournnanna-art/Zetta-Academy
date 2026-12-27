@@ -65,24 +65,31 @@ export default function AdminDashboard() {
     fetchDashboard();
   }, [navigate]);
 
-  const handleStatusChange = async (fullId, newStatus) => {
-    if (!fullId) return;
-    setUpdatingId(fullId);
+  const handleStatusChange = async (appItem, newStatus) => {
+    const targetId = appItem.fullId || appItem.id;
+    if (!targetId) return;
+
+    setUpdatingId(targetId);
     try {
-      const res = await fetch(`${API_BASE}/api/admin/applications/${fullId}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${getToken()}`,
+      const res = await fetch(
+        `${API_BASE}/api/admin/applications/${targetId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${getToken()}`,
+          },
+          body: JSON.stringify({ status: newStatus }),
         },
-        body: JSON.stringify({ status: newStatus }),
-      });
+      );
       const json = await res.json();
       if (res.ok && json.success) {
         setData((prev) => ({
           ...prev,
           recentPayments: prev.recentPayments.map((item) =>
-            item.fullId === fullId ? { ...item, status: newStatus } : item,
+            (item.fullId || item.id) === targetId
+              ? { ...item, status: newStatus }
+              : item,
           ),
         }));
       } else {
@@ -93,6 +100,14 @@ export default function AdminDashboard() {
     } finally {
       setUpdatingId(null);
     }
+  };
+
+  const getBadgeClass = (status) => {
+    const s = (status || "").toLowerCase();
+    if (s === "approved") return "badge badge-approved";
+    if (s === "rejected") return "badge badge-rejected";
+    if (s === "registered") return "badge badge-registered";
+    return "badge badge-submitted";
   };
 
   if (loading) {
@@ -117,11 +132,16 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <aside className="admin-sidebar">
         <div>
-          <h2 className="admin-sidebar-title">Zetta Academy</h2>
+          <div className="admin-brand">
+            <h2 className="admin-sidebar-title">Zetta Academy</h2>
+            <p className="admin-sidebar-subtitle">Admin Control Center</p>
+          </div>
+
           <div className="admin-nav-list">
             {["overview", "students", "courses", "logs"].map((tab) => (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setActiveTab(tab)}
                 className={`admin-nav-btn ${activeTab === tab ? "active" : ""}`}
               >
@@ -131,18 +151,31 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <button onClick={handleLogout} className="admin-logout-btn">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="admin-logout-btn"
+        >
           Log Out
         </button>
       </aside>
 
       {/* Main Content */}
       <main className="admin-main">
-        {/* Top Server Health Banner */}
-        <div className="admin-card admin-health-banner">
+        <div className="admin-header">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p>
+              Manage students, bootcamp applications, and academy inquiries.
+            </p>
+          </div>
+        </div>
+
+        {/* Server Health Bar */}
+        <div className="admin-health-banner">
           <div>
             <strong>Backend Status: </strong>
-            <span className={isOnline ? "status-online" : "status-offline"}>
+            <span className={`status-pill ${isOnline ? "online" : "offline"}`}>
               ● {data.serverHealth.status}
             </span>
           </div>
@@ -173,7 +206,9 @@ export default function AdminDashboard() {
         {/* Students Panel */}
         {(activeTab === "overview" || activeTab === "students") && (
           <section className="admin-card">
-            <h3>Recent Registered Users</h3>
+            <div className="admin-card-header">
+              <h3>Recent Registered Users</h3>
+            </div>
             <div className="admin-table-wrapper">
               <table className="admin-table">
                 <thead>
@@ -186,9 +221,15 @@ export default function AdminDashboard() {
                 <tbody>
                   {data.recentStudents.map((s) => (
                     <tr key={s.id}>
-                      <td>{s.name}</td>
+                      <td>
+                        <strong>{s.name}</strong>
+                      </td>
                       <td>{s.course}</td>
-                      <td>{s.status}</td>
+                      <td>
+                        <span className={getBadgeClass(s.status)}>
+                          {s.status}
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -200,7 +241,9 @@ export default function AdminDashboard() {
         {/* Applications Panel */}
         {(activeTab === "overview" || activeTab === "courses") && (
           <section className="admin-card">
-            <h3>Recent Applications</h3>
+            <div className="admin-card-header">
+              <h3>Recent Applications</h3>
+            </div>
             <div className="admin-table-wrapper">
               <table className="admin-table">
                 <thead>
@@ -215,29 +258,33 @@ export default function AdminDashboard() {
                 <tbody>
                   {data.recentPayments.map((p) => (
                     <tr key={p.id}>
-                      <td>{p.id}</td>
-                      <td>{p.student}</td>
+                      <td>
+                        <code>{p.id}</code>
+                      </td>
+                      <td>
+                        <strong>{p.student}</strong>
+                      </td>
                       <td>{p.amount}</td>
                       <td>
-                        <strong>{p.status}</strong>
+                        <span className={getBadgeClass(p.status)}>
+                          {p.status}
+                        </span>
                       </td>
                       <td>
                         <div className="admin-action-group">
                           <button
+                            type="button"
                             className="btn-approve"
-                            disabled={updatingId === p.fullId}
-                            onClick={() =>
-                              handleStatusChange(p.fullId, "Approved")
-                            }
+                            disabled={updatingId === (p.fullId || p.id)}
+                            onClick={() => handleStatusChange(p, "Approved")}
                           >
                             Approve
                           </button>
                           <button
+                            type="button"
                             className="btn-reject"
-                            disabled={updatingId === p.fullId}
-                            onClick={() =>
-                              handleStatusChange(p.fullId, "Rejected")
-                            }
+                            disabled={updatingId === (p.fullId || p.id)}
+                            onClick={() => handleStatusChange(p, "Rejected")}
                           >
                             Reject
                           </button>
@@ -257,7 +304,9 @@ export default function AdminDashboard() {
             <h3>Recent Inquiries & Activity Logs</h3>
             {data.logs.map((log, i) => (
               <div key={i} className="admin-log-item">
-                [{log.time}] <strong>{log.level}</strong>: {log.message}
+                <span className="admin-log-time">[{log.time}]</span>
+                <span className="admin-log-level">{log.level}</span>
+                <span>{log.message}</span>
               </div>
             ))}
           </section>
