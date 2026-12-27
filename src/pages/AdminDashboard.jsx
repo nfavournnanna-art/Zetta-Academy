@@ -1,26 +1,35 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const API_BASE = "https://zetta-web.nfavournnanna" + ".workers.dev";
 
 export default function AdminDashboard() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("overview");
   const [data, setData] = useState(null);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(true);
+  const [updatingId, setUpdatingId] = useState(null);
+
+  const getToken = () =>
+    localStorage.getItem("token") ||
+    localStorage.getItem("zetta_admin_token") ||
+    localStorage.getItem("authToken");
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("zetta_admin_token");
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const token =
-          localStorage.getItem("token") ||
-          localStorage.getItem("zetta_admin_token") ||
-          localStorage.getItem("authToken");
-
+        const token = getToken();
         if (!token) {
-          setErrorMsg(
-            "No login token found. Please log in with your admin account first.",
-          );
-          setLoading(false);
+          navigate("/login");
           return;
         }
 
@@ -28,6 +37,11 @@ export default function AdminDashboard() {
           headers: { Authorization: `Bearer ${token}` },
         });
         const json = await res.json();
+
+        if (res.status === 401 || res.status === 403) {
+          navigate("/login");
+          return;
+        }
 
         if (!res.ok || !json.serverHealth) {
           setErrorMsg(
@@ -48,7 +62,37 @@ export default function AdminDashboard() {
       }
     };
     fetchDashboard();
-  }, []);
+  }, [navigate]);
+
+  const handleStatusChange = async (fullId, newStatus) => {
+    if (!fullId) return;
+    setUpdatingId(fullId);
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/applications/${fullId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getToken()}`,
+        },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setData((prev) => ({
+          ...prev,
+          recentPayments: prev.recentPayments.map((item) =>
+            item.fullId === fullId ? { ...item, status: newStatus } : item,
+          ),
+        }));
+      } else {
+        alert(json.message || "Could not update application status.");
+      }
+    } catch {
+      alert("Network error updating status.");
+    } finally {
+      setUpdatingId(null);
+    }
+  };
 
   if (loading)
     return (
@@ -92,43 +136,65 @@ export default function AdminDashboard() {
           background: "#0f172a",
           color: "#ffffff",
           padding: "1.5rem",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
         }}
       >
-        <h2
-          style={{
-            marginBottom: "2rem",
-            fontSize: "1.25rem",
-            color: "#ffffff",
-          }}
-        >
-          Zetta Academy
-        </h2>
-        {["overview", "students", "courses", "payments", "logs"].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
+        <div>
+          <h2
             style={{
-              display: "block",
-              width: "100%",
-              textAlign: "left",
-              padding: "0.75rem 1rem",
-              marginBottom: "0.5rem",
-              background: activeTab === tab ? "#1e293b" : "transparent",
+              marginBottom: "2rem",
+              fontSize: "1.25rem",
               color: "#ffffff",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              textTransform: "capitalize",
             }}
           >
-            {tab}
-          </button>
-        ))}
+            Zetta Academy
+          </h2>
+          {["overview", "students", "courses", "logs"].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              style={{
+                display: "block",
+                width: "100%",
+                textAlign: "left",
+                padding: "0.75rem 1rem",
+                marginBottom: "0.5rem",
+                background: activeTab === tab ? "#1e293b" : "transparent",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+                textTransform: "capitalize",
+              }}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        <button
+          onClick={handleLogout}
+          style={{
+            width: "100%",
+            padding: "0.75rem 1rem",
+            background: "#dc2626",
+            color: "#ffffff",
+            border: "none",
+            borderRadius: "6px",
+            cursor: "pointer",
+            fontWeight: "bold",
+            marginTop: "2rem",
+          }}
+        >
+          Log Out
+        </button>
       </aside>
 
       {/* Main Content */}
       <main style={{ flex: 1, padding: "2rem" }}>
-        {/* Top Server Health Banner (UptimeRobot Live Data) */}
+        {/* Top Server Health Banner */}
         <div
           style={{
             ...whiteCardStyle,
@@ -211,7 +277,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* Dynamic Tab Panels */}
+        {/* Students Panel */}
         {(activeTab === "overview" || activeTab === "students") && (
           <section
             style={{
@@ -257,9 +323,8 @@ export default function AdminDashboard() {
           </section>
         )}
 
-        {(activeTab === "overview" ||
-          activeTab === "payments" ||
-          activeTab === "courses") && (
+        {/* Applications Panel with Approve / Reject Buttons */}
+        {(activeTab === "overview" || activeTab === "courses") && (
           <section
             style={{
               ...whiteCardStyle,
@@ -290,6 +355,7 @@ export default function AdminDashboard() {
                   <th style={{ padding: "0.5rem" }}>Applicant</th>
                   <th style={{ padding: "0.5rem" }}>Program</th>
                   <th style={{ padding: "0.5rem" }}>Status</th>
+                  <th style={{ padding: "0.5rem" }}>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -298,7 +364,45 @@ export default function AdminDashboard() {
                     <td style={{ padding: "0.5rem" }}>{p.id}</td>
                     <td style={{ padding: "0.5rem" }}>{p.student}</td>
                     <td style={{ padding: "0.5rem" }}>{p.amount}</td>
-                    <td style={{ padding: "0.5rem" }}>{p.status}</td>
+                    <td style={{ padding: "0.5rem", fontWeight: "bold" }}>
+                      {p.status}
+                    </td>
+                    <td
+                      style={{
+                        padding: "0.5rem",
+                        display: "flex",
+                        gap: "0.5rem",
+                      }}
+                    >
+                      <button
+                        disabled={updatingId === p.fullId}
+                        onClick={() => handleStatusChange(p.fullId, "Approved")}
+                        style={{
+                          padding: "0.3rem 0.65rem",
+                          background: "#16a34a",
+                          color: "#fff",
+                          border: "none",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Approve
+                      </button>
+                      <button
+                        disabled={updatingId === p.fullId}
+                        onClick={() => handleStatusChange(p.fullId, "Rejected")}
+                        style={{
+                          padding: "0.3rem 0.65rem",
+                          background: "#dc2626",
+                          color: "#fff",
+                          border: "none",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Reject
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -306,6 +410,7 @@ export default function AdminDashboard() {
           </section>
         )}
 
+        {/* Logs Panel */}
         {(activeTab === "overview" || activeTab === "logs") && (
           <section
             style={{
