@@ -26,8 +26,9 @@ import Coaching from "./pages/Coaching";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import Dashboard from "./pages/Dashboard.jsx";
+import AdminDashboard from "./pages/AdminDashboard.jsx";
 
-const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
+
 
 function HomePage() {
   const [showRegister, setShowRegister] = useState(false);
@@ -74,14 +75,16 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route
+        <Route path="/admin" element={<AdminDashboard />} />
+
+        {/* <Route
           path="/admin"
           element={
             <Suspense fallback={<div style={{ padding: "120px 20px", textAlign: "center" }}>Loading Admin Dashboard...</div>}>
               <AdminDashboard />
             </Suspense>
           }
-        />
+        /> */}
         <Route
           path="*"
           element={

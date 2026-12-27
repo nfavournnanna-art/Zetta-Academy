@@ -3,9 +3,12 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/Zetta-Academy/", // Must match exact capitalization of your GitHub repo!
+  base: "/Zetta-Academy/", // Exact capitalization for your GitHub Pages repo
   build: {
     rolldownOptions: {
+      checks: {
+        bundlerTimings: false, // Hides the [PLUGIN_TIMINGS] notice
+      },
       output: {
         codeSplitting: {
           groups: [
@@ -13,6 +16,11 @@ export default defineConfig({
               name: "react-vendor",
               test: /node_modules[\\/](react|react-dom|react-router-dom)/,
               priority: 20,
+            },
+            {
+              name: "icons-vendor",
+              test: /node_modules[\\/](lucide-react|react-icons)/,
+              priority: 15,
             },
             {
               name: "vendor",
@@ -27,23 +35,3 @@ export default defineConfig({
     },
   },
 });
-
-groups: [
-  {
-    name: "react-vendor",
-    test: /node_modules[\\/](react|react-dom|react-router-dom)/,
-    priority: 20,
-  },
-  {
-    name: "icons-vendor",
-    test: /node_modules[\\/](lucide-react|react-icons)/,
-    priority: 15,
-  },
-  {
-    name: "vendor",
-    test: /node_modules/,
-    minSize: 100000,
-    maxSize: 250000,
-    priority: 10,
-  },
-];
