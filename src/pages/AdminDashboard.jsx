@@ -1,23 +1,42 @@
 import React, { useEffect, useState } from 'react';
 
-const API_BASE = 'https://your-api-domain.com';
+const API_BASE = 'https://zetta-web.nfavournnanna.workers.dev';
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [data, setData] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const token = localStorage.getItem('zetta_admin_token');
+        const token =
+          localStorage.getItem('token') ||
+          localStorage.getItem('zetta_admin_token') ||
+          localStorage.getItem('authToken');
+
+        if (!token) {
+          setErrorMsg('No login token found. Please log in with your admin account first.');
+          setLoading(false);
+          return;
+        }
+
         const res = await fetch(`${API_BASE}/api/admin/overview`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const json = await res.json();
+
+        if (!res.ok || !json.serverHealth) {
+          setErrorMsg(json.message || json.error || `Server returned status ${res.status}`);
+          setLoading(false);
+          return;
+        }
+
         setData(json);
       } catch (err) {
         console.error('Dashboard fetch failed:', err);
+        setErrorMsg('Network error connecting to Zetta Academy backend.');
       } finally {
         setLoading(false);
       }
@@ -25,13 +44,20 @@ export default function AdminDashboard() {
     fetchDashboard();
   }, []);
 
-  if (loading) return <div style={{ padding: '2rem' }}>Loading Zetta Academy Admin...</div>;
-  if (!data) return <div style={{ padding: '2rem' }}>Unable to load dashboard data.</div>;
+  if (loading) return <div style={{ padding: '6rem 2rem', textAlign: 'center' }}>Loading Zetta Academy Admin...</div>;
+  if (errorMsg || !data) {
+    return (
+      <div style={{ padding: '6rem 2rem', textAlign: 'center' }}>
+        <h3>Unable to load dashboard data</h3>
+        <p style={{ color: '#dc2626', marginTop: '0.5rem' }}>{errorMsg}</p>
+      </div>
+    );
+  }
 
   const isOnline = data.serverHealth.status === 'Online';
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'sans-serif', background: '#f8fafc' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'sans-serif', background: '#f8fafc', paddingTop: '70px' }}>
       {/* Sidebar */}
       <aside style={{ width: '240px', background: '#0f172a', color: '#fff', padding: '1.5rem' }}>
         <h2 style={{ marginBottom: '2rem', fontSize: '1.25rem' }}>Zetta Academy</h2>
@@ -88,11 +114,11 @@ export default function AdminDashboard() {
             <div style={{ fontSize: '1.75rem', fontWeight: 'bold' }}>{data.stats.totalStudents}</div>
           </div>
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px' }}>
-            <div style={{ color: '#64748b', fontSize: '0.875rem' }}>Active Courses</div>
+            <div style={{ color: '#64748b', fontSize: '0.875rem' }}>Applications</div>
             <div style={{ fontSize: '1.75rem', fontWeight: 'bold' }}>{data.stats.activeCourses}</div>
           </div>
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px' }}>
-            <div style={{ color: '#64748b', fontSize: '0.875rem' }}>Monthly Revenue</div>
+            <div style={{ color: '#64748b', fontSize: '0.875rem' }}>Inquiries</div>
             <div style={{ fontSize: '1.75rem', fontWeight: 'bold' }}>{data.stats.monthlyRevenue}</div>
           </div>
         </div>
@@ -100,12 +126,12 @@ export default function AdminDashboard() {
         {/* Dynamic Tab Panels */}
         {(activeTab === 'overview' || activeTab === 'students') && (
           <section style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
-            <h3>Recent Student Enrollments</h3>
+            <h3>Recent Registered Users</h3>
             <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1rem' }}>
               <thead>
                 <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2e8f0' }}>
-                  <th style={{ padding: '0.5rem' }}>Student</th>
-                  <th style={{ padding: '0.5rem' }}>Course</th>
+                  <th style={{ padding: '0.5rem' }}>Name</th>
+                  <th style={{ padding: '0.5rem' }}>Email</th>
                   <th style={{ padding: '0.5rem' }}>Status</th>
                 </tr>
               </thead>
@@ -122,15 +148,15 @@ export default function AdminDashboard() {
           </section>
         )}
 
-        {(activeTab === 'overview' || activeTab === 'payments') && (
+        {(activeTab === 'overview' || activeTab === 'payments' || activeTab === 'courses') && (
           <section style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
-            <h3>Recent Payments</h3>
+            <h3>Recent Applications</h3>
             <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1rem' }}>
               <thead>
                 <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2e8f0' }}>
-                  <th style={{ padding: '0.5rem' }}>Ref</th>
-                  <th style={{ padding: '0.5rem' }}>Student</th>
-                  <th style={{ padding: '0.5rem' }}>Amount</th>
+                  <th style={{ padding: '0.5rem' }}>ID</th>
+                  <th style={{ padding: '0.5rem' }}>Applicant</th>
+                  <th style={{ padding: '0.5rem' }}>Program</th>
                   <th style={{ padding: '0.5rem' }}>Status</th>
                 </tr>
               </thead>
@@ -150,7 +176,7 @@ export default function AdminDashboard() {
 
         {(activeTab === 'overview' || activeTab === 'logs') && (
           <section style={{ background: '#0f172a', color: '#e2e8f0', padding: '1.5rem', borderRadius: '8px' }}>
-            <h3 style={{ color: '#fff', marginBottom: '0.75rem' }}>Server & Activity Logs</h3>
+            <h3 style={{ color: '#fff', marginBottom: '0.75rem' }}>Recent Inquiries & Activity Logs</h3>
             {data.logs.map((log, i) => (
               <div key={i} style={{ fontFamily: 'monospace', fontSize: '0.875rem', marginBottom: '0.35rem' }}>
                 [{log.time}] <strong>{log.level}</strong>: {log.message}

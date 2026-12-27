@@ -20,14 +20,15 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "https://workers.dev",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        }
-      );
+     const response = await fetch(
+  "https://workers.dev",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formData),
+  }
+);
+
 
       const data = await response.json();
 
